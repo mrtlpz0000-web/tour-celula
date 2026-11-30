@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Celular — El motor de una célula muscular</title>
+<meta name="description" content="Tour virtual por el metabolismo energético de una fibra muscular esquelética. Biología 2º Bachillerato.">
+<style>
+/* =========================================================
+   1. VARIABLES Y BASE
+   ========================================================= */
+:root{
+  --bg:#13070b; --bg2:#1f0d15; --card:#2a1420; --card2:#341a28; --line:#4a2838;
+  --text:#fdf1f4; --muted:#dcc0ca; --dim:#a88894;
+  --amber:#f5b82e;   /* ① reservas */
+  --blue:#3ec6e0;    /* ② citosol */
+  --mito:#ff6a3d;    /* ③ mitocondria */
+  --atp:#ffe14d;     /* ATP */
+  --alarm:#ff4d6a; --ok:#5fd68a;
+  --radius:14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --header-h:58px; --footer-h:34px;
+  font-size:16px;
+}
+html.expo{ font-size:19px; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{
+  font-family:var(--font); color:var(--text); line-height:1.45;
+  background: radial-gradient(1200px 700px at 70% 30%, #3a1220 0%, var(--bg) 60%) fixed, var(--bg);
+  display:flex; flex-direction:column; min-height:100vh;
+}
+a{ color:var(--blue); }
+button{ font:inherit; color:inherit; cursor:pointer; }
+:focus-visible{ outline:3px solid var(--atp); outline-offset:3px; border-radius:6px; }
+.sr-only{ position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.skip{ position:absolute; left:-999px; top:8px; background:var(--atp); color:#000; padding:8px 14px; border-radius:8px; z-index:100; }
+.skip:focus{ left:8px; }
+
+/* Imagen que falta */
+.img-missing{ display:flex; align-items:center; justify-content:center; text-align:center;
+  background:#777; color:#fff; font:600 .85rem/1.3 var(--font); padding:12px; min-height:120px;
+  border-radius:10px; border:2px dashed #ccc; }
+
+/* =========================================================
+   2. CABECERA, PESTAÑAS Y PIE
+   ========================================================= */
+.topbar{
+  height:var(--header-h); flex:0 0 auto; display:flex; align-items:center; gap:18px;
+  padding:0 18px; border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg, rgba(42,20,32,.95), rgba(19,7,11,.9));
+}
+.brand{ display:flex; flex-direction:column; line-height:1.1; min-width:0; }
+.brand-kicker{ font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+.brand h1{ margin:0; font-size:1.25rem; letter-spacing:.06em; white-space:nowrap; }
+.brand h1 span{ font-weight:400; letter-spacing:0; color:var(--muted); font-size:.95rem; }
+.tabs{ display:flex; gap:6px; margin-left:auto; }
+.tab{
+  text-decoration:none; color:var(--muted); padding:8px 14px; border-radius:999px;
+  border:1px solid var(--line); font-weight:600; font-size:.92rem; white-space:nowrap;
+}
+.tab[aria-current="page"]{ color:#1a0a10; background:var(--text); border-color:var(--text); }
+.tab.apagon[aria-current="page"]{ background:var(--alarm); border-color:var(--alarm); color:#fff; }
+.tool-btn{
+  background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 14px;
+  font-size:.88rem; white-space:nowrap;
+}
+.tool-btn:hover{ background:var(--card2); }
+
+footer.site{
+  flex:0 0 auto; min-height:var(--footer-h); display:flex; align-items:center; justify-content:center;
+  gap:14px; flex-wrap:wrap; font-size:.78rem; color:var(--dim); border-top:1px solid var(--line); padding:4px 12px;
+}
+footer.site button{ background:none; border:none; color:var(--muted); text-decoration:underline; font-size:.78rem; padding:2px 4px; }
+
+/* =========================================================
+   3. PANTALLAS
+   ========================================================= */
+main{ flex:1 1 auto; min-height:0; display:flex; }
+.screen{ flex:1 1 auto; min-height:0; width:100%; }
+.screen[hidden]{ display:none!important; }
+
+/* ---------- Pantalla 1: La Central ---------- */
+#central{ display:grid; grid-template-columns: minmax(0,1fr) 420px; gap:14px; padding:12px 14px; }
+.stage-col{ display:flex; flex-direction:column; gap:10px; min-height:0; min-width:0; }
+.stage-wrap{ flex:1 1 auto; min-height:0; container-type:size; display:flex; align-items:center; justify-content:center; }
+.stage{
+  position:relative; width:min(100cqw, calc(100cqh * 1672 / 941)); aspect-ratio:1672/941;
+  border-radius:var(--radius); overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.6), 0 0 0 1px var(--line);
+}
+.stage > img.bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.stage .img-missing{ position:absolute; inset:0; }
+.stage-shade{ position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 55%, rgba(19,7,11,.45) 100%); pointer-events:none; }
+
+/* Puntos interactivos */
+.hotspot{
+  position:absolute; transform:translate(-50%,-50%); z-index:5;
+  display:flex; align-items:center; gap:8px; background:none; border:none; padding:0;
+}
+.hotspot .dot{
+  position:relative; width:44px; height:44px; border-radius:50%; flex:0 0 auto;
+  display:grid; place-items:center; font-weight:800; font-size:1.2rem; color:#1a0a10;
+  background:var(--c); box-shadow:0 0 0 4px rgba(255,255,255,.85), 0 0 22px 6px var(--c);
+}
+.hotspot .dot::after{
+  content:""; position:absolute; inset:-6px; border-radius:50%; border:3px solid var(--c);
+  animation:pulse 2s ease-out infinite;
+}
+.hotspot .tag{
+  background:rgba(19,7,11,.82); border:1px solid var(--c); color:var(--text);
+  padding:4px 10px; border-radius:999px; font-size:.85rem; font-weight:700; white-space:nowrap;
+  backdrop-filter:blur(3px);
+}
+.hotspot.left{ flex-direction:row-reverse; }
+.hotspot.left{ transform:translate(calc(-100% + 22px),-50%); }
+.hotspot:not(.left){ transform:translate(-22px,-50%); }
+.hotspot:hover .dot, .hotspot.active .dot{ transform:scale(1.12); }
+.hotspot.active .tag{ background:var(--c); color:#1a0a10; }
+.hotspot .dot{ transition:transform .2s; }
+@keyframes pulse{ 0%{ transform:scale(1); opacity:.9 } 100%{ transform:scale(1.7); opacity:0 } }
+
+.label-static{
+  position:absolute; transform:translate(-50%,-50%); z-index:4; pointer-events:none;
+  font-size:.78rem; font-weight:700; color:#f3e6ff; background:rgba(60,20,90,.75);
+  border:1px solid #c9a4ff; padding:2px 8px; border-radius:999px; white-space:nowrap;
+}
+
+/* Panel lateral */
+.panel{
+  background:linear-gradient(180deg, var(--card) 0%, var(--bg2) 100%); border:1px solid var(--line);
+  border-radius:var(--radius); min-height:0; overflow:auto; padding:16px 18px; position:relative;
+  border-top:5px solid var(--pc, var(--line));
+}
+.panel h2{ margin:.1em 0 .4em; font-size:1.35rem; line-height:1.15; }
+.panel p{ margin:.4em 0; }
+
+/* ---------- Pantalla 2 ---------- */
+#apagon{ padding:12px 14px; overflow:auto; }
+
+/* =========================================================
+   4. RESPONSIVE
+   ========================================================= */
+@media (max-width: 980px){
+  body{ min-height:auto; }
+  .topbar{ height:auto; flex-wrap:wrap; padding:10px 14px; gap:8px; }
+  .brand h1{ white-space:normal; font-size:1.1rem; }
+  .tabs{ margin-left:0; }
+  #central{ grid-template-columns:1fr; }
+  .stage-wrap{ container-type:inline-size; display:block; }
+  .stage{ width:100%; }
+  .hotspot .tag{ display:none; }
+  .hotspot .dot{ width:34px; height:34px; font-size:1rem; }
+  .hotspot.left, .hotspot:not(.left){ transform:translate(-50%,-50%); }
+  .label-static{ display:none; }
+  .panel{ overflow:visible; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:0s!important; animation-iteration-count:1!important; transition-duration:0s!important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-kicker">Museo de Ciencias · Exposición</span>
+    <h1>CENTRAL CELULAR <span>· El motor de una célula muscular</span></h1>
+  </div>
+  <nav class="tabs" aria-label="Salas de la exposición">
+    <a class="tab" href="#central" data-screen="central">⚡ La Central</a>
+    <a class="tab apagon" href="#apagon" data-screen="apagon">⚠️ Sala del Apagón</a>
+  </nav>
+  <button class="tool-btn" id="btnExpo" aria-pressed="false" title="Pantalla completa y letra más grande">🖥️ Modo exposición</button>
+</header>
+
+<main id="main">
+  <!-- ===================== PANTALLA 1 ===================== -->
+  <section id="central" class="screen" aria-labelledby="central-h">
+    <h2 id="central-h" class="sr-only">La Central: el interior de una fibra muscular</h2>
+    <div class="stage-col">
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <img class="bg" src="assets/celula-muscular.jpg" data-name="celula-muscular"
+               alt="Interior de una fibra muscular esquelética abierta: miofibrillas rojas estriadas, núcleos morados, mitocondrias naranjas, racimos amarillos de glucógeno y gotas de grasa amarillas.">
+          <div class="stage-shade"></div>
+          <div id="hotspots"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="panel" id="panel" tabindex="-1" aria-live="polite" aria-label="Información de la parada">
+      <h2>Bienvenida a la Central</h2>
+      <p>Pulsa una de las paradas numeradas de la célula.</p>
+    </aside>
+  </section>
+
+  <!-- ===================== PANTALLA 2 ===================== -->
+  <section id="apagon" class="screen" hidden aria-labelledby="apagon-h">
+    <h2 id="apagon-h">⚠️ Sala del Apagón: cuando falla el almacén</h2>
+    <p>(En construcción)</p>
+    <p><a href="#central">← Volver a la Central</a></p>
+  </section>
+</main>
+
+<footer class="site">
+  <span>Tour virtual — Biología 2º Bachillerato — Martí y Gabriel</span>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN EDITABLE
+   Posiciones en % (x = desde la izquierda, y = desde arriba)
+   sobre la imagen assets/celula-muscular.jpg.
+   Si un punto no cae en su sitio, cambia aquí los números.
+   ========================================================= */
+const HOTSPOTS = {
+  reservas:     { x: 30, y: 34, num: 1, label: "Almacén de reservas", color: "var(--amber)", side: "right" },
+  citosol:      { x: 63, y: 60, num: 2, label: "Citosol",             color: "var(--blue)",  side: "right" },
+  mitocondria:  { x: 41, y: 53, num: 3, label: "Mitocondria",         color: "var(--mito)",  side: "right" },
+  nucleo:       { x: 23, y: 27, label: "Núcleo" },          // solo etiqueta, no es parada
+  miofibrillas: { x: 80, y: 44, label: "Miofibrillas" }     // destino final del tour
+};
+
+/* =========================================================
+   IMÁGENES QUE FALTAN → recuadro gris con el nombre
+   ========================================================= */
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  const src = img.getAttribute('src') || '';
+  if (src.endsWith('.jpg') && !img.dataset.triedPng) {          // probar .png
+    img.dataset.triedPng = '1'; img.src = src.replace(/\.jpg$/, '.png'); return;
+  }
+  const name = (img.dataset.name || src.split('/').pop().replace(/\.(png|jpg)$/,''));
+  const box = document.createElement('div');
+  box.className = 'img-missing ' + (img.className || '');
+  box.setAttribute('role','img');
+  box.setAttribute('aria-label', 'Falta la imagen ' + name);
+  box.textContent = 'Falta la imagen: assets/' + name + '.jpg';
+  img.replaceWith(box);
+  console.warn('Falta la imagen: assets/' + name);
+}, true);
+
+/* =========================================================
+   PUNTOS INTERACTIVOS
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+function buildHotspots(){
+  const box = $('#hotspots');
+  for (const [id, h] of Object.entries(HOTSPOTS)){
+    if (!h.num){
+      if (id === 'miofibrillas') continue;
+      const l = document.createElement('span');
+      l.className = 'label-static'; l.textContent = h.label;
+      l.style.left = h.x + '%'; l.style.top = h.y + '%';
+      box.append(l); continue;
+    }
+    const b = document.createElement('button');
+    b.className = 'hotspot' + (h.side === 'left' ? ' left' : '');
+    b.dataset.stop = id;
+    b.style.left = h.x + '%'; b.style.top = h.y + '%';
+    b.style.setProperty('--c', h.color);
+    b.setAttribute('aria-label', `Parada ${h.num}: ${h.label}. Abrir información`);
+    b.innerHTML = `<span class="dot" aria-hidden="true">${h.num}</span><span class="tag" aria-hidden="true">${h.label}</span>`;
+    b.addEventListener('click', () => openStop(id));
+    box.append(b);
+  }
+}
+
+function openStop(id){
+  $$('.hotspot').forEach(b => b.classList.toggle('active', b.dataset.stop === id));
+  const h = HOTSPOTS[id];
+  const p = $('#panel');
+  p.style.setProperty('--pc', h.color);
+  p.innerHTML = `<h2>${h.num}. ${h.label}</h2><p>(Contenido en construcción)</p>`;
+}
+
+/* =========================================================
+   NAVEGACIÓN ENTRE PANTALLAS (#central / #apagon)
+   ========================================================= */
+function showScreen(){
+  const id = location.hash === '#apagon' ? 'apagon' : 'central';
+  $$('.screen').forEach(s => s.hidden = s.id !== id);
+  $$('.tab').forEach(t => t.toggleAttribute('aria-current', false));
+  $(`.tab[data-screen="${id}"]`).setAttribute('aria-current', 'page');
+  document.title = (id === 'apagon' ? 'Sala del Apagón' : 'La Central') + ' — Central Celular';
+}
+window.addEventListener('hashchange', showScreen);
+
+/* Modo exposición */
+$('#btnExpo').addEventListener('click', () => {
+  const on = !document.documentElement.classList.contains('expo');
+  document.documentElement.classList.toggle('expo', on);
+  $('#btnExpo').setAttribute('aria-pressed', on);
+  try {
+    if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+    if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(()=>{});
+  } catch(e){}
+});
+
+buildHotspots();
+showScreen();
+</script>
+</body>
+</html>
