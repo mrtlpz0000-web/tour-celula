@@ -273,7 +273,7 @@ body[data-mode="sprint"] .hotspot[data-stop="mitocondria"]{ opacity:.45; }
 .ap-side{ display:flex; flex-direction:column; gap:10px; min-height:0; }
 .ap-side .card{ padding:9px 12px; }
 .ap-side h3{ margin:0 0 4px; font-size:.95rem; }
-#chart{ width:100%; height:auto; display:block; }
+#chart{ width:100%; height:auto; max-height:140px; display:block; margin:0 auto; }
 #chart text{ font-family:var(--font); }
 .timeline{ display:flex; align-items:center; gap:8px; }
 .timeline input{ flex:1; accent-color:var(--alarm); }
@@ -282,20 +282,30 @@ body[data-mode="sprint"] .hotspot[data-stop="mitocondria"]{ opacity:.45; }
 .readout{ font-size:.8rem; margin:3px 0 0; min-height:3.4em; line-height:1.3; }
 .ap-side .note{ margin:2px 0 0; font-size:.72rem; }
 .compare{ flex:1 1 auto; min-height:0; overflow:auto; }
-.cmp-grid{ display:grid; grid-template-columns:auto 1fr 1fr; gap:4px 8px; align-items:center; font-size:.8rem; }
+.cmp-grid{ display:grid; grid-template-columns:auto 1fr 1fr; gap:3px 8px; align-items:center; font-size:.8rem; }
 .cmp-grid .hd{ font-weight:800; text-align:center; font-size:.82rem; }
 .cmp-grid .hd.ok{ color:var(--ok); } .cmp-grid .hd.bad{ color:var(--alarm); }
 .cmp-grid .rl{ color:var(--muted); font-size:.75rem; }
-.cmp-grid .c{ text-align:center; }
-.gly{ height:12px; border-radius:99px; background:#120509; overflow:hidden; border:1px solid var(--line); }
+.cmp-grid .c{ text-align:center; line-height:1.2; }
+.glyw{ display:flex; flex-direction:column; align-items:center; gap:1px; }
+.glyw small{ font-size:.72rem; }
+.gly{ width:100%; height:10px; border-radius:99px; background:#120509; overflow:hidden; border:1px solid var(--line); }
 .gly i{ display:block; height:100%; background:var(--amber); transition:width .3s; }
 .gly.full i{ background:repeating-linear-gradient(45deg, var(--amber) 0 6px, #b8860b 6px 12px); }
 
 .ap-close{ flex:0 0 auto; display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--alarm); border-radius:12px; padding:8px 14px; }
 .ap-close p{ margin:0; }
 .ap-close .key{ flex:0 0 38%; font-size:.98rem; }
-.ap-close .manage{ flex:1; font-size:.84rem; color:var(--muted); }
+.ap-close .manage{ flex:1; font-size:.8rem; line-height:1.3; color:var(--muted); }
 .ap-close .manage b{ color:var(--text); }
+html.expo .lv-btn small, html.expo .zoom-end, html.expo .ap-sub{ display:none; }
+html.expo .ap-close .manage{ font-size:.78rem; }
+html.expo .lv-btn .ic{ width:34px; height:34px; font-size:1rem; }
+html.expo .ap-grid{ grid-template-columns:200px minmax(0,1fr) 400px; }
+html.expo .lv-body{ grid-template-columns:minmax(0,36%) minmax(0,1fr); }
+.ap-grid{ min-height:430px; }
+#apagon{ overflow-y:auto; }
+.ladder li{ overflow:hidden; }
 body.mutated #apagon{ background:radial-gradient(900px 500px at 50% 40%, rgba(255,77,106,.12), transparent 70%); }
 
 /* Glucosa viajera */
@@ -402,22 +412,118 @@ dialog::backdrop{ background:rgba(0,0,0,.65); }
 dialog h2{ margin-top:0; }
 dialog .close{ float:right; background:none; border:none; font-size:1.4rem; color:var(--muted); }
 
+/* ---------- Fase 5: quiz, lista móvil, extras ---------- */
+.stop-list{ display:none; list-style:none; margin:0; padding:0; gap:8px; flex-direction:column; }
+.stop-list button{ width:100%; display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--c); border-radius:12px; padding:10px 12px; font-weight:700; text-align:left; }
+.stop-list b{ width:30px; height:30px; border-radius:50%; background:var(--c); color:#1a0a10; display:grid; place-items:center; }
+.quiz-btn{ white-space:nowrap; }
+#quiz fieldset{ border:1px solid var(--line); border-radius:12px; margin:0 0 12px; padding:10px 14px; }
+#quiz legend{ font-weight:800; padding:0 6px; }
+#quiz label{ display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border-radius:8px; cursor:pointer; }
+#quiz label:hover{ background:var(--card2); }
+#quiz label.right{ background:rgba(95,214,138,.18); outline:1px solid var(--ok); }
+#quiz label.wrong{ background:rgba(255,77,106,.15); outline:1px solid var(--alarm); }
+#quiz .fb{ font-size:.88rem; margin:4px 0 0; color:var(--muted); }
+.quiz-score{ font-weight:800; font-size:1.1rem; }
+.src-list li{ margin-bottom:6px; font-size:.92rem; }
+#print{ display:none; }
+
 /* =========================================================
    4. RESPONSIVE
    ========================================================= */
 @media (max-width: 980px){
+  html, body{ height:auto; }
   body{ min-height:auto; }
+  .ap-title{ flex:1 1 100%; }
+  .ap-title h2{ font-size:1.2rem; }
   .topbar{ height:auto; flex-wrap:wrap; padding:10px 14px; gap:8px; }
   .brand h1{ white-space:normal; font-size:1.1rem; }
+  .brand h1 span{ display:block; }
   .tabs{ margin-left:0; }
-  #central{ grid-template-columns:1fr; }
-  .stage-wrap{ container-type:inline-size; display:block; }
+  main{ display:block; }
+  #central{ display:flex; flex-direction:column; padding:10px; }
+  .controls{ justify-content:flex-start; }
+  .intensity{ flex-wrap:wrap; border-radius:14px; }
+  .atp-meter{ width:100%; }
+  .stage-wrap{ container-type:normal; display:block; }
   .stage{ width:100%; }
   .hotspot .tag{ display:none; }
-  .hotspot .dot{ width:34px; height:34px; font-size:1rem; }
+  .hotspot .dot{ width:32px; height:32px; font-size:1rem; }
   .hotspot.left, .hotspot:not(.left){ transform:translate(-50%,-50%); }
   .label-static{ display:none; }
+  .traveler .bubble{ width:44px; height:44px; }
+  .traveler .carry{ font-size:.65rem; }
+  .tour-status{ position:static; display:block; max-width:none; margin-bottom:6px; border-radius:10px; }
+  .stage-col > .stage-wrap{ display:flex; flex-direction:column; }
+  .mode-card{ position:static; width:auto; margin-top:8px; }
+  .stop-list{ display:flex; }
+  .actions-row{ flex-direction:column; align-items:stretch; text-align:center; }
   .panel{ overflow:visible; }
+  .panel-nav{ position:static; }
+  #apagon{ overflow:visible; padding:10px; }
+  .ap-head{ flex-wrap:wrap; }
+  .ap-grid{ display:flex; flex-direction:column; }
+  .ladder ol{ display:grid; grid-template-columns:1fr 1fr; }
+  .ladder ol::before, .zoom-end{ display:none; }
+  .lv-btn .ic{ width:32px; height:32px; font-size:1rem; }
+  .level-view{ overflow:visible; }
+  .lv-body{ grid-template-columns:1fr; }
+  .lv-fig .frame{ aspect-ratio:4/3; }
+  .therefore{ flex-direction:column; align-items:stretch; }
+  .ap-close{ flex-direction:column; align-items:stretch; }
+  .ap-close .key{ flex:none; }
+}
+/* =========================================================
+   5. IMPRESIÓN: 2 páginas A4 apaisadas
+   ========================================================= */
+@media print{
+  @page{ size:A4 landscape; margin:8mm; }
+  html, body{ background:#fff!important; color:#1a1a1a; height:auto; display:block; font-size:9pt; line-height:1.3; }
+  body > *:not(#print){ display:none!important; }
+  #print{ display:block!important; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; animation:none!important; }
+  .pp{ height:193mm; overflow:hidden; page-break-after:always; break-after:page; display:flex; flex-direction:column; gap:3mm; }
+  .pp:last-child{ page-break-after:auto; break-after:auto; }
+  .pr-h{ display:flex; gap:6mm; align-items:flex-end; border-bottom:2.5pt solid #e04a1c; padding-bottom:2mm; }
+  .pr-h.alarm{ border-color:#d81b3c; }
+  .pr-h small{ text-transform:uppercase; letter-spacing:.1em; color:#777; font-size:7pt; }
+  .pr-h h1{ margin:0; font-size:15pt; }
+  .pr-h p{ margin:0; flex:1; font-size:9pt; }
+  .pr-top{ display:grid; grid-template-columns:52% 1fr; gap:5mm; }
+  .pr-cell{ position:relative; border-radius:3mm; overflow:hidden; }
+  .pr-cell img{ display:block; width:100%; }
+  .pr-mk{ position:absolute; transform:translate(-50%,-50%); width:7mm; height:7mm; border-radius:50%; color:#fff; font-weight:900; display:grid; place-items:center; border:.6mm solid #fff; font-size:10pt; }
+  .pr-atp h3{ margin:0 0 2mm; font-size:11pt; }
+  .pr-atp p{ margin:1mm 0 2.5mm; }
+  .pr-bar{ height:3.2mm; background:#eee; border-radius:2mm; overflow:hidden; }
+  .pr-bar span{ display:block; height:100%; }
+  .pr-quote{ font-weight:800; border-left:1.2mm solid #f5b82e; background:#fff7dc; padding:1.5mm 3mm; border-radius:1.5mm; }
+  .pr-stops{ display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; flex:1; min-height:0; }
+  .pr-stops article{ border:.4mm solid var(--sc); border-top:2mm solid var(--sc); border-radius:2.5mm; padding:2mm 3mm; overflow:hidden; }
+  .pr-stops h2{ font-size:10.5pt; margin:0 0 1.5mm; display:flex; gap:2mm; align-items:center; color:var(--sc); }
+  .pr-stops h2 span{ background:var(--sc); color:#fff; width:6mm; height:6mm; border-radius:50%; display:grid; place-items:center; flex:0 0 auto; }
+  .pr-row{ display:grid; grid-template-columns:24mm 1fr; gap:2.5mm; align-items:center; }
+  .pr-row img{ width:24mm; height:17mm; object-fit:cover; border-radius:1.5mm; }
+  .pr-ess{ font-weight:700; margin:0; }
+  .pr-stops p{ margin:1.2mm 0; font-size:8.3pt; }
+  .pr-chain{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(6,1fr); gap:4mm; }
+  .pr-chain li{ position:relative; border:.4mm solid #d81b3c; border-radius:2.5mm; padding:2mm; background:#fff3f5; }
+  .pr-chain img{ width:100%; height:20mm; object-fit:contain; background:#fff; border-radius:1.5mm; display:block; margin-bottom:1mm; }
+  .pr-chain img.bw{ object-fit:cover; filter:grayscale(1); }
+  .pr-cmp{ width:100%; border-collapse:collapse; font-size:8pt; margin-top:2mm; }
+  .pr-cmp th, .pr-cmp td{ border-bottom:.2mm solid #5a3a48; padding:.8mm 1.5mm; text-align:left; }
+  .pr-cmp th{ color:#ffd; }
+  .pr-chain h3{ margin:0; font-size:9.5pt; color:#b0102c; }
+  .pr-chain small{ color:#7a3cff; font-weight:700; font-size:7pt; text-transform:uppercase; }
+  .pr-chain p{ margin:1mm 0 0; font-size:8pt; }
+  .pr-chain .arr{ position:absolute; right:-4.2mm; top:40%; color:#d81b3c; font-size:11pt; font-weight:900; }
+  .pr-bottom{ display:grid; grid-template-columns:46% 1fr; gap:5mm; flex:1; min-height:0; }
+  .pr-chart{ background:#1f0d15; color:#fff; border-radius:3mm; padding:2mm 3mm; }
+  .pr-chart h3{ margin:0 0 1mm; font-size:10pt; }
+  .pr-chart svg{ width:100%; height:auto; max-height:52mm; display:block; }
+  .pr-chart .note{ color:#ccc; font-size:7pt; margin:0; }
+  .pr-text p{ margin:0 0 2mm; }
+  .pr-f{ font-size:7pt; color:#666; border-top:.3mm solid #ccc; padding-top:1.5mm; }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -475,6 +581,11 @@ dialog .close{ float:right; background:none; border:none; font-size:1.4rem; colo
           </div>
         </div>
       </div>
+      <ul class="stop-list" aria-label="Paradas del tour">
+        <li><button data-stop-open="reservas" style="--c:var(--amber)"><b>1</b> Almacén de reservas</button></li>
+        <li><button data-stop-open="citosol" style="--c:var(--blue)"><b>2</b> Citosol</button></li>
+        <li><button data-stop-open="mitocondria" style="--c:var(--mito)"><b>3</b> Mitocondria</button></li>
+      </ul>
       <div class="actions-row">
         <button class="btn-ghost" id="btnMito" aria-haspopup="dialog">🧪 Mito desmontado: ¿las agujetas son ácido láctico?</button>
         <a class="btn-alarm" href="#apagon">⚠️ Ir a la Sala del Apagón</a>
@@ -523,6 +634,7 @@ dialog .close{ float:right; background:none; border:none; font-size:1.4rem; colo
         <section class="card compare" aria-labelledby="cmp-h">
           <h3 id="cmp-h">⚖️ Célula sana / Célula con McArdle</h3>
           <div class="cmp-grid" id="compare"></div>
+          <p class="note">Barras ilustrativas: siguen la línea de tiempo de arriba.</p>
         </section>
       </div>
     </div>
@@ -530,7 +642,7 @@ dialog .close{ float:right; background:none; border:none; font-size:1.4rem; colo
     <div class="ap-close">
       <p class="key">🔑 <b>«Un solo cambio en el ADN → una enzima que no funciona → un almacén lleno que no se puede abrir.»</b></p>
       <p class="manage">🩺 <b>Qué pueden hacer los pacientes:</b> ejercicio aeróbico <b>moderado y regular</b> (mejora la tolerancia al esfuerzo); evitar esfuerzos máximos o mantenidos; tomar algo de azúcar antes del ejercicio puede ayudar. <i>Siempre con supervisión médica.</i></p>
-      <!--QUIZ-BTN-->
+      <button class="btn-primary quiz-btn" data-open="dlgQuiz">🎓 ¿Has entendido la central?</button>
     </div>
   </section>
 </main>
@@ -544,9 +656,35 @@ dialog .close{ float:right; background:none; border:none; font-size:1.4rem; colo
   <p>Las agujetas se deben a <b>pequeñas lesiones en las fibras musculares</b>.</p>
 </dialog>
 
+<dialog id="dlgQuiz" aria-labelledby="quiz-h">
+  <button class="close" aria-label="Cerrar" data-close>×</button>
+  <h2 id="quiz-h">🎓 ¿Has entendido la central?</h2>
+  <form id="quiz" onsubmit="return false"></form>
+  <p id="quizScore" class="quiz-score" aria-live="polite"></p>
+</dialog>
+
+<dialog id="dlgFuentes" aria-labelledby="fu-h">
+  <button class="close" aria-label="Cerrar" data-close>×</button>
+  <h2 id="fu-h">📚 Fuentes</h2>
+  <ul class="src-list">
+    <li>Apuntes de clase de Biología 2º Bachillerato (temas 2, 3, 5, 6 y 7), Raúl Alba, raulalba.com.es.</li>
+    <li>MedlinePlus Genetics — <i>Glycogen storage disease type V</i>: <a href="https://medlineplus.gov/genetics/condition/glycogen-storage-disease-type-v/" target="_blank" rel="noopener">medlineplus.gov</a></li>
+    <li>GeneReviews (NCBI) — <i>Glycogen Storage Disease Type V</i>: <a href="https://www.ncbi.nlm.nih.gov/books/NBK1344/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/books/NBK1344</a></li>
+    <li>NORD — <i>Glycogen Storage Disease Type V</i>: <a href="https://rarediseases.org/rare-diseases/glycogen-storage-disease-type-v/" target="_blank" rel="noopener">rarediseases.org</a></li>
+    <li>Clínica Universidad de Navarra — <i>Enfermedad de McArdle</i>: <a href="https://www.cun.es/diccionario-medico/terminos/enfermedad-mcardle" target="_blank" rel="noopener">cun.es</a></li>
+  </ul>
+  <h2>🖼️ Créditos de imágenes</h2>
+  <p id="creditos"></p>
+</dialog>
+
 <footer class="site">
   <span>Tour virtual — Biología 2º Bachillerato — Martí y Gabriel</span>
+  <button data-open="dlgFuentes">Fuentes y créditos de imágenes</button>
+  <button id="btnPrint">🖨️ Imprimir / PDF (2 páginas)</button>
 </footer>
+
+<!-- ===================== VERSIÓN IMPRIMIBLE (se rellena con JS) ===================== -->
+<div id="print" aria-hidden="true"></div>
 
 <script>
 /* =========================================================
@@ -622,7 +760,8 @@ function buildHotspots(){
 /* =========================================================
    CONTENIDO DE LAS PARADAS (ficha científica)
    ========================================================= */
-const img = (name, alt, cls = '') => `<img src="assets/${name}.jpg" data-name="${name}" alt="${alt}" ${cls ? `class="${cls}"` : ''} loading="lazy">`;
+const SRC = name => (window.EMBED && EMBED[name]) || `assets/${name}.jpg`;
+const img = (name, alt, cls = '') => `<img src="${SRC(name)}" data-name="${name}" alt="${alt}" ${cls ? `class="${cls}"` : ''} loading="lazy">`;
 
 /* Marcadores sobre assets/mitocondria.jpg (en %) */
 const MITO_MARKS = [
@@ -1129,11 +1268,10 @@ const Y = v => CH.y0 - (CH.y0 - CH.y1) * v;
 const pathOf = f => { let d = ''; for (let t = 0; t <= CH.T + 1e-9; t += 0.1) d += (d ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(f(t)).toFixed(1); return d; };
 let curT = 0;
 
-function drawChart(){
-  const svg = $('#chart');
+const CHART_DESC = 'Gráfica cualitativa del ATP disponible frente al tiempo de ejercicio, de 0 a 15 minutos. En la persona sana el ATP se mantiene estable. En la persona con McArdle cae en los primeros minutos y se recupera hacia los 10 minutos (segundo aliento).';
+function chartSVG(mutated, curT){
   const ticks = [0, 5, 10, 15].map(t => `<line x1="${X(t)}" y1="${CH.y0}" x2="${X(t)}" y2="${CH.y0 + 4}" stroke="#a88894"/><text x="${X(t)}" y="${CH.y0 + 16}" fill="#dcc0ca" font-size="11" text-anchor="middle">${t} min</text>`).join('');
-  svg.innerHTML = `<desc id="chart-desc">${$('#chart-desc')?.textContent || ''}</desc>
-    ${mutated ? `<rect x="${X(1)}" y="${CH.y1}" width="${X(8) - X(1)}" height="${CH.y0 - CH.y1}" fill="rgba(255,77,106,.13)"/>
+  return `    ${mutated ? `<rect x="${X(1)}" y="${CH.y1}" width="${X(8) - X(1)}" height="${CH.y0 - CH.y1}" fill="rgba(255,77,106,.13)"/>
     <text x="${(X(1) + X(8)) / 2}" y="${CH.y1 + 12}" fill="#ffb3c0" font-size="10.5" text-anchor="middle" font-weight="700">dolor, calambres, contracturas</text>
     <line x1="${X(10)}" y1="${CH.y1}" x2="${X(10)}" y2="${CH.y0}" stroke="#5fd68a" stroke-dasharray="4 3"/>
     <text x="${X(10) + 4}" y="${Y(0.4)}" fill="#9df0bb" font-size="10.5" font-weight="700">segundo</text>
@@ -1151,6 +1289,10 @@ function drawChart(){
     ${mutated ? `<circle id="dotM" cx="${X(curT)}" cy="${Y(fMc(curT))}" r="6" fill="#ff4d6a" stroke="#fff" stroke-width="1.5"/>` : ''}
     <g font-size="10.5" font-weight="700"><rect x="${CH.x1 - 150}" y="${CH.y0 - 30}" width="12" height="3" fill="#5fd68a"/><text x="${CH.x1 - 134}" y="${CH.y0 - 26}" fill="#9df0bb">Persona sana</text>
     ${mutated ? `<rect x="${CH.x1 - 150}" y="${CH.y0 - 16}" width="12" height="3" fill="#ff4d6a"/><text x="${CH.x1 - 134}" y="${CH.y0 - 12}" fill="#ffb3c0">Con McArdle</text>` : ''}</g>`;
+}
+function drawChart(){
+  const svg = $('#chart');
+  svg.innerHTML = `<desc id="chart-desc">${CHART_DESC}</desc>` + chartSVG(mutated, curT);
   if (mutated && !reduced){
     const p = $('#mcPath'), L = p.getTotalLength();
     p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
@@ -1207,10 +1349,9 @@ function renderCompare(t){
   $('#compare').innerHTML = `
     <span></span><span class="hd ok">✅ Sana</span><span class="hd bad">⛔ McArdle</span>
     <span class="rl">Miofosforilasa</span><span class="c">funciona</span><span class="c">no funciona</span>
-    <span class="rl">Glucógeno al correr (min ${(+t).toFixed(0)})</span>
-      <span class="gly" title="Glucógeno restante: se usa"><i style="width:${used}%"></i></span>
-      <span class="gly full" title="Glucógeno: se acumula"><i style="width:100%"></i></span>
-    <span class="rl"></span><span class="c">se usa ↓</span><span class="c">se acumula 🔒</span>
+    <span class="rl">Glucógeno<br>(min ${(+t).toFixed(0)})</span>
+      <span class="glyw"><span class="gly" title="Glucógeno restante: se usa"><i style="width:${used}%"></i></span><small>se usa ↓</small></span>
+      <span class="glyw"><span class="gly full" title="Glucógeno: se acumula"><i style="width:100%"></i></span><small>se acumula 🔒</small></span>
     <span class="rl">Glucólisis → ATP</span><span class="c">a pleno ritmo ⚡</span><span class="c">sin combustible 🪫</span>
     <span class="rl">Lactato en sprint</span><span class="c">sí se produce</span><span class="c">no se produce</span>`;
 }
@@ -1220,8 +1361,157 @@ showLocked();
 drawChart();
 setTime(0);
 
+/* =========================================================
+   QUIZ DE SALIDA
+   ========================================================= */
+const QUIZ = [
+  { q: '¿Dónde se fabrica la mayor parte del ATP de la fibra muscular?',
+    a: ['En el citosol, con la glucólisis', 'En la mitocondria, con la respiración celular', 'En las gotas de grasa'], ok: 1,
+    fb: ['La glucólisis del citosol solo da 2 ATP por glucosa.', '¡Exacto! ~30-38 ATP por glucosa, unas 15 veces más que la glucólisis sola.', 'Las gotas de grasa guardan combustible, pero no fabrican ATP: sus ácidos grasos se queman en la mitocondria.'] },
+  { q: 'En un sprint el oxígeno no llega a tiempo. ¿Qué le pasa al piruvato?',
+    a: ['Se convierte en lactato (fermentación láctica)', 'Se vuelve a guardar como glucógeno', 'Forma cristales de ácido láctico que causan las agujetas'], ok: 0,
+    fb: ['¡Correcto! Así se regenera el NAD⁺ y la glucólisis sigue dando ATP rápido unos segundos más.', 'No: en el sprint el piruvato se transforma en lactato en el citosol.', '¡Es el mito! El lactato se elimina o se reutiliza pronto; las agujetas son pequeñas lesiones de las fibras.'] },
+  { q: 'En la enfermedad de McArdle, ¿qué es lo que falla?',
+    a: ['Las mitocondrias no funcionan', 'La miofosforilasa no funciona y el músculo no puede romper su glucógeno', 'El hígado no puede guardar glucógeno'], ok: 1,
+    fb: ['Las mitocondrias sí funcionan: por eso aparece el «segundo aliento» cuando la sangre les trae combustible.', '¡Eso es! Un almacén lleno que no se puede abrir.', 'El hígado no está afectado: su enzima es otra versión y funciona bien.'] }
+];
+function buildQuiz(){
+  $('#quiz').innerHTML = QUIZ.map((Q, i) => `
+    <fieldset><legend>${i + 1}. ${Q.q}</legend>
+      ${Q.a.map((a, j) => `<label><input type="radio" name="q${i}" value="${j}"> <span>${a}</span></label>`).join('')}
+      <p class="fb" id="fb${i}" aria-live="polite"></p></fieldset>`).join('');
+  $('#quizScore').textContent = '';
+}
+$('#quiz').addEventListener('change', e => {
+  const i = +e.target.name.slice(1), j = +e.target.value, Q = QUIZ[i];
+  $$(`input[name="q${i}"]`).forEach(r => r.closest('label').className = '');
+  e.target.closest('label').className = j === Q.ok ? 'right' : 'wrong';
+  $('#fb' + i).textContent = (j === Q.ok ? '✅ ' : '❌ ') + Q.fb[j];
+  const answered = QUIZ.filter((_, k) => $(`input[name="q${k}"]:checked`));
+  if (answered.length === QUIZ.length){
+    const n = QUIZ.filter((Q, k) => +$(`input[name="q${k}"]:checked`).value === Q.ok).length;
+    $('#quizScore').textContent = `Resultado: ${n} de ${QUIZ.length}. ` + (n === 3 ? '🏆 ¡Eres experto en la Central!' : 'Repasa las paradas y vuelve a intentarlo.');
+  }
+});
+
+/* =========================================================
+   DIÁLOGOS, CRÉDITOS, IMPRESIÓN, MÓVIL
+   ========================================================= */
+$$('[data-open]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.open === 'dlgQuiz') buildQuiz();
+  $('#' + b.dataset.open).showModal();
+}));
+
+/* Créditos: escribe aquí los créditos, o crea assets/creditos.txt
+   (el archivo se lee si la página se abre desde un servidor, p. ej. GitHub Pages,
+   y se incrusta automáticamente en tour-celula-completo.html). */
+let CREDITOS = '';
+const CREDITOS_DEFECTO = 'Imágenes obtenidas de internet con fines educativos.';
+function showCreditos(t){ $('#creditos').innerText = (t || '').trim() || CREDITOS_DEFECTO; }
+showCreditos(window.EMBED_CREDITOS || CREDITOS);
+if (!window.EMBED_CREDITOS && !CREDITOS && location.protocol !== 'file:'){
+  fetch('assets/creditos.txt').then(r => r.ok ? r.text() : '').then(t => t && showCreditos(t)).catch(() => {});
+}
+
+$$('[data-stop-open]').forEach(b => b.addEventListener('click', () => {
+  openStop(b.dataset.stopOpen, false);
+  $('#panel').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+}));
+
+/* En móvil, el estado del tour y la tarjeta del modo salen de la imagen */
+const mqMobile = matchMedia('(max-width: 980px)');
+function placeOverlays(){
+  const st = $('#tourStatus'), mc = $('#modeCard'), stage = $('#stage'), wrap = $('.stage-wrap');
+  if (mqMobile.matches){ wrap.before(st); wrap.after(mc); }
+  else { stage.append(st); stage.append(mc); }
+}
+mqMobile.addEventListener('change', placeOverlays);
+
+/* ---------- Versión imprimible: 2 páginas A4 apaisadas ---------- */
+const PRINT_STOPS = [
+  { k: 'reservas', c: '#d99a00', n: 1, t: 'Almacén de reservas: glucógeno y gotas de grasa', im: 'reservas',
+    e: 'La despensa de la célula: guarda glucosa (glucógeno) y grasa (triacilglicéridos) para cuando el músculo necesite energía.',
+    d: 'Dispersos por el citosol, entre las miofibrillas y cerca de las mitocondrias. Son inclusiones citoplasmáticas, sin membrana.',
+    f: 'Almacenar combustible para cuando la célula lo necesite.',
+    p: 'La miofosforilasa rompe los enlaces α(1→4) del glucógeno → glucosa-1-fosfato → glucosa-6-fosfato → glucólisis. La grasa (9 kcal/g frente a 4) se rompe en glicerina + ácidos grasos, que van a la β-oxidación en la mitocondria (ejercicio suave y largo).' },
+  { k: 'citosol', c: '#1595ad', n: 2, t: 'Citosol (hialoplasma): donde se rompe la glucosa', im: 'citosol-glucolisis',
+    e: 'El «líquido» de la célula (70-80 % agua), donde flotan los orgánulos. Aquí la glucosa se parte por la mitad.',
+    d: 'Todo el interior celular, entre la membrana plasmática y la nuclear.',
+    f: 'Lugar de muchas reacciones: glucólisis, fermentaciones, síntesis de proteínas en los ribosomas.',
+    p: 'Glucólisis (10 reacciones, sin O₂): 1 glucosa (6 C) → 2 piruvatos (3 C) + 2 ATP + 2 NADH. Con O₂ suficiente el piruvato va a la mitocondria; en un sprint → lactato (fermentación láctica, regenera NAD⁺). Las agujetas NO son cristales de ácido láctico.' },
+  { k: 'mitocondria', c: '#e04a1c', n: 3, t: 'Mitocondria: la central eléctrica', im: 'mitocondria',
+    e: 'Con el O₂ que respiras quema del todo los combustibles hasta CO₂ y H₂O y fabrica la mayor parte del ATP.',
+    d: 'Muchísimas, entre las miofibrillas y bajo la membrana. Doble membrana; la interna forma crestas; dentro, la matriz.',
+    f: 'Producir la mayor parte del ATP mediante la respiración celular.',
+    p: 'Matriz: piruvato → acetil-CoA + CO₂; β-oxidación; ciclo de Krebs (CO₂ + NADH + FADH₂). Membrana interna: la cadena de electrones bombea H⁺ al espacio intermembranoso (O₂ → H₂O) y la ATP-sintasa fabrica ATP. ~30-38 ATP por glucosa (≈15 veces la glucólisis).' }
+];
+function buildPrint(){
+  const marks = Object.values(HOTSPOTS).filter(h => h.num)
+    .map(h => `<span class="pr-mk" style="left:${h.x}%;top:${h.y}%;background:${PRINT_STOPS[h.num - 1].c}">${h.num}</span>`).join('');
+  const chart = chartSVG(true, 10).replace(/ id="[^"]+"/g, '');
+  $('#print').innerHTML = `
+  <section class="pp">
+    <header class="pr-h"><div><small>Museo de Ciencias · Tour virtual</small><h1>CENTRAL CELULAR — El motor de una célula muscular</h1></div>
+      <p>Cómo una fibra muscular esquelética <b>obtiene, almacena y usa la energía</b>. El viaje de una glucosa: ① almacén → ② citosol → ③ mitocondria → ATP → contracción.</p></header>
+    <div class="pr-top">
+      <div class="pr-cell"><img src="${SRC('celula-muscular')}" alt="">${marks}</div>
+      <div class="pr-atp">
+        <h3>⚡ Energía por cada glucosa</h3>
+        <div class="pr-bar"><span style="width:${2 / 38 * 100}%;background:#1595ad"></span></div><p><b>Glucólisis (citosol): 2 ATP</b> · rápida, sin O₂</p>
+        <div class="pr-bar"><span style="width:100%;background:#e04a1c"></span></div><p><b>Respiración completa (mitocondria): ~30-38 ATP</b> · necesita O₂ <i>(36-38 en libros clásicos; ~30-32 según estimaciones actuales)</i></p>
+        <p><b>🚶 Paseo largo:</b> grasas + mitocondria (mucho ATP, lento). <b>⚡ Sprint:</b> glucógeno + citosol → lactato (poco ATP, muy rápido).</p>
+        <p class="pr-quote">«Por eso respiras: el O₂ que inhalas acaba en la mitocondria y el CO₂ que exhalas sale de ella.»</p>
+      </div>
+    </div>
+    <div class="pr-stops">${PRINT_STOPS.map(S => `
+      <article style="--sc:${S.c}">
+        <h2><span>${S.n}</span>${S.t}</h2>
+        <div class="pr-row"><img src="${SRC(S.im)}" alt=""><p class="pr-ess">${S.e}</p></div>
+        <p><b>📍 Dónde está:</b> ${S.d}</p>
+        <p><b>⚙️ Qué hace:</b> ${S.f}</p>
+        <p><b>⚡ Papel en la energía:</b> ${S.p}</p>
+      </article>`).join('')}</div>
+  </section>
+  <section class="pp">
+    <header class="pr-h alarm"><div><small>Sala del Apagón · El fallo</small><h1>⚠️ Cuando falla el almacén: enfermedad de McArdle (glucogenosis tipo V)</h1></div>
+      <p>Afecta a la parada ① y deja sin combustible a la ② y a la ③. Del nivel molecular al macroscópico:</p></header>
+    <ol class="pr-chain">${LEVELS.map((L, i) => `
+      <li><img src="${SRC(['adn','enzima','reservas','citosol-glucolisis','rinon','persona-ejercicio'][i])}" alt="" class="${i === 2 || i === 3 ? 'bw' : ''}"><h3>${L.icon} ${i + 1}. ${L.name}</h3><small>${L.scale}</small>
+        <p>${L.what}</p>${i < 5 ? '<span class="arr">➜</span>' : ''}</li>`).join('')}</ol>
+    <div class="pr-bottom">
+      <div class="pr-chart"><h3>⏱️ ATP disponible en el músculo al correr</h3><svg viewBox="0 0 420 172">${chart}</svg><p class="note">Esquema cualitativo, no datos reales.</p>
+        <table class="pr-cmp"><tr><th></th><th>✅ Célula sana</th><th>⛔ Con McArdle</th></tr>
+          <tr><td>Miofosforilasa</td><td>funciona</td><td>no funciona</td></tr>
+          <tr><td>Glucógeno</td><td>se usa</td><td>se acumula 🔒</td></tr>
+          <tr><td>Glucólisis → ATP</td><td>a pleno ritmo</td><td>sin combustible</td></tr>
+          <tr><td>Lactato en sprint</td><td>sí</td><td>no se produce</td></tr></table></div>
+      <div class="pr-text">
+        <p><b>Rabdomiólisis y riñón:</b> si se fuerza, las fibras se rompen y liberan mioglobina y creatina quinasa (CK); la mioglobina se filtra en la orina → orina oscura (rojo-marrón); en casos graves puede dañar los riñones.</p>
+        <p><b>🌬️ Segundo aliento (~10 min):</b> si baja el ritmo o descansa, el riego sanguíneo trae glucosa (del hígado) y ácidos grasos, que las mitocondrias sí pueden usar. Prueba de que todo el sistema está conectado.</p>
+        <p><b>Herencia y frecuencia:</b> autosómica recesiva (los portadores de una copia no tienen síntomas); ~1 de cada 100.000 personas (en España, ~1 de cada 140.000).</p>
+        <p><b>🩺 Qué pueden hacer:</b> ejercicio aeróbico moderado y regular; evitar esfuerzos máximos o mantenidos; algo de azúcar antes del ejercicio puede ayudar (siempre con supervisión médica).</p>
+        <p class="pr-quote">🔑 «Un solo cambio en el ADN → una enzima que no funciona → un almacén lleno que no se puede abrir.»</p>
+      </div>
+    </div>
+    <footer class="pr-f">Tour virtual — Biología 2º Bachillerato — Martí y Gabriel · Fuentes: apuntes de Biología 2º Bach. (Raúl Alba); MedlinePlus Genetics; GeneReviews (NCBI); NORD; Clínica Universidad de Navarra. Imágenes: ${$('#creditos').innerText}</footer>
+  </section>`;
+}
+$('#btnPrint').addEventListener('click', () => { buildPrint(); window.print(); });
+window.addEventListener('beforeprint', buildPrint);
+
+/* Teclado: flechas en la escalera de niveles */
+$('#ladder').addEventListener('keydown', e => {
+  if (!mutated || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+  e.preventDefault();
+  const i = Math.max(0, Math.min(5, level + (e.key === 'ArrowDown' ? 1 : -1)));
+  showLevel(i, false); $(`.lv-btn[data-lv="${i}"]`).focus();
+});
+
+
 buildHotspots();
 buildGlows();
+placeOverlays();
+buildPrint();
 renderPanel('intro');
 showScreen();
 </script>
