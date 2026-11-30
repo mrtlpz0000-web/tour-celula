@@ -157,9 +157,62 @@ main{ flex:1 1 auto; min-height:0; display:flex; }
 .tour-status{ font-size:.9rem; color:var(--muted); }
 .tour-status b{ color:var(--text); }
 
+/* ---------- Fase 3: intensidad y contador de ATP ---------- */
+.controls{ justify-content:space-between; }
+.intensity{ display:flex; align-items:center; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px; }
+.int-lbl{ font-size:.82rem; color:var(--muted); padding:0 6px 0 10px; }
+.int-btn{ border:none; background:transparent; border-radius:999px; padding:7px 13px; font-weight:700; font-size:.9rem; color:var(--muted); }
+.int-btn[aria-pressed="true"][data-mode="paseo"]{ background:var(--mito); color:#1a0a10; }
+.int-btn[aria-pressed="true"][data-mode="sprint"]{ background:var(--blue); color:#1a0a10; }
+.int-btn:hover{ color:var(--text); }
+.atp-meter{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px 12px; min-width:250px; }
+.atp-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:.85rem; }
+.atp-top .lbl{ color:var(--muted); font-weight:700; }
+.atp-top b{ font-size:1.45rem; color:var(--atp); font-variant-numeric:tabular-nums; }
+.atp-bar{ height:9px; border-radius:99px; background:#120509; overflow:hidden; display:flex; margin:3px 0; }
+.atp-bar .seg{ height:100%; width:0; transition:width 1.2s ease-out; }
+.seg.g, .sw.g{ background:var(--blue); } .seg.m, .sw.m{ background:var(--mito); }
+.atp-legend{ display:flex; gap:12px; font-size:.72rem; color:var(--muted); }
+.atp-legend .sw{ display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:4px; }
+.atp-meter.bump{ animation:bump .6s; }
+@keyframes bump{ 30%{ transform:scale(1.06); box-shadow:0 0 22px rgba(255,225,77,.6) } }
+
+.tour-status{
+  position:absolute; left:12px; top:12px; z-index:9; background:rgba(19,7,11,.85); border:1px solid var(--line);
+  border-radius:999px; padding:5px 12px; font-size:.86rem; color:var(--muted); max-width:70%;
+}
+.tour-status b{ color:var(--atp); }
+.dimmer{ position:absolute; inset:0; background:rgba(10,2,6,.55); opacity:0; transition:opacity .5s; pointer-events:none; z-index:2; }
+body[data-mode] .dimmer{ opacity:1; }
+#glows{ position:absolute; inset:0; z-index:3; pointer-events:none; }
+.glow{ position:absolute; transform:translate(-50%,-50%); border-radius:50%; opacity:0; transition:opacity .6s;
+  mix-blend-mode:screen; animation:breath 2.2s ease-in-out infinite alternate; }
+.glow.grasa{ background:radial-gradient(circle, rgba(255,214,90,.95) 0%, rgba(255,190,40,.35) 45%, transparent 70%); }
+.glow.glucogeno{ background:radial-gradient(circle, rgba(255,200,40,.95) 0%, rgba(245,184,46,.35) 45%, transparent 70%); }
+.glow.mitocondrias{ background:radial-gradient(circle, rgba(255,120,60,.95) 0%, rgba(255,106,61,.35) 45%, transparent 70%); }
+.glow.citosol{ background:radial-gradient(ellipse, rgba(62,198,224,.75) 0%, rgba(62,198,224,.25) 45%, transparent 70%); }
+body[data-mode="paseo"] .glow.grasa, body[data-mode="paseo"] .glow.mitocondrias,
+body[data-mode="sprint"] .glow.glucogeno, body[data-mode="sprint"] .glow.citosol{ opacity:1; }
+@keyframes breath{ from{ filter:brightness(.8) } to{ filter:brightness(1.25) } }
+body[data-mode="paseo"] .hotspot[data-stop="citosol"],
+body[data-mode="sprint"] .hotspot[data-stop="mitocondria"]{ opacity:.45; }
+
+.mode-card{
+  position:absolute; left:12px; bottom:12px; z-index:9; width:min(380px, 46%);
+  background:rgba(19,7,11,.92); border:1px solid var(--line); border-left:5px solid var(--mc); border-radius:12px; padding:10px 12px;
+  font-size:.84rem; line-height:1.35;
+}
+.mode-card[hidden]{ display:none; }
+.mode-card h3{ margin:0 0 4px; font-size:1rem; color:var(--mc); }
+.mode-card p{ margin:3px 0; }
+.mode-card .meters{ display:grid; grid-template-columns:auto 1fr auto; gap:3px 8px; align-items:center; margin-top:6px; font-size:.78rem; }
+.mode-card .m{ height:8px; background:#2a1420; border-radius:99px; overflow:hidden; }
+.mode-card .m i{ display:block; height:100%; background:var(--mc); border-radius:99px; }
+.mode-card .x{ position:absolute; right:6px; top:4px; background:none; border:none; color:var(--muted); font-size:1.1rem; }
+
 /* Glucosa viajera */
 .traveler{
-  position:absolute; z-index:8; left:0; top:0; transform:translate(-50%,-115%);
+  position:absolute; z-index:8; left:0; top:0; transform:translate(-50%,-132%);
   display:flex; flex-direction:column; align-items:center; pointer-events:none;
   transition:left 1.6s cubic-bezier(.6,.05,.3,1), top 1.6s cubic-bezier(.6,.05,.3,1);
 }
@@ -306,14 +359,25 @@ dialog .close{ float:right; background:none; border:none; font-size:1.4rem; colo
     <div class="stage-col">
       <div class="controls">
         <button class="btn-primary" id="btnTour">▶ Iniciar tour</button>
-        <div class="tour-status" id="tourStatus" aria-live="polite">Sigue a la <b>glucosa</b> o pulsa las paradas ① ② ③</div>
-        <!--CONTROLES-FASE3-->
+        <div class="intensity" role="group" aria-labelledby="int-lbl">
+          <span id="int-lbl" class="int-lbl">Tipo de ejercicio:</span>
+          <button class="int-btn" data-mode="paseo" aria-pressed="false">🚶 Paseo largo</button>
+          <button class="int-btn" data-mode="sprint" aria-pressed="false">⚡ Sprint</button>
+        </div>
+        <div class="atp-meter" id="atpMeter" title="Total con la respiración completa: ~30-38 ATP por glucosa (36-38 en los libros de texto clásicos; ~30-32 según estimaciones actuales)">
+          <div class="atp-top"><span class="lbl">⚡ Energía producida</span><span><b id="atpNum" aria-live="polite">0</b> ATP</span></div>
+          <div class="atp-bar" aria-hidden="true"><span class="seg g" id="segG"></span><span class="seg m" id="segM"></span></div>
+          <div class="atp-legend"><span><i class="sw g"></i>Glucólisis <b id="atpG">0</b></span><span><i class="sw m"></i>Mitocondria <b id="atpM">0</b></span></div>
+        </div>
       </div>
       <div class="stage-wrap">
         <div class="stage" id="stage">
           <img class="bg" src="assets/celula-muscular.jpg" data-name="celula-muscular"
                alt="Interior de una fibra muscular esquelética abierta: miofibrillas rojas estriadas, núcleos morados, mitocondrias naranjas, racimos amarillos de glucógeno y gotas de grasa amarillas.">
           <div class="stage-shade"></div>
+          <div class="dimmer"></div>
+          <div class="tour-status" id="tourStatus" aria-live="polite">Sigue a la <b>glucosa</b> ▶ o pulsa las paradas ① ② ③</div>
+          <div class="mode-card" id="modeCard" aria-live="polite" hidden></div>
           <div id="glows"></div>
           <div class="contract-glow" id="contractGlow"></div>
           <div id="hotspots"></div>
@@ -365,6 +429,14 @@ const HOTSPOTS = {
   mitocondria:  { x: 41, y: 53, num: 3, label: "Mitocondria",         color: "var(--mito)",  side: "right" },
   nucleo:       { x: 23, y: 27, label: "Núcleo" },          // solo etiqueta, no es parada
   miofibrillas: { x: 80, y: 44, label: "Miofibrillas" }     // destino final del tour
+};
+
+/* Zonas que se iluminan con el selector de intensidad: [x %, y %, tamaño en % del ancho] */
+const ZONAS = {
+  grasa:        [[20,54,6],[12,44,5],[84,28,6],[94,26,7],[70.5,66,7],[74,73,8],[64,85,6]],
+  glucogeno:    [[30,34,8],[54,15,7],[72,16,8],[24,61,8],[45,84,7],[80,70,9],[43,42,7]],
+  mitocondrias: [[25,44,10],[41,53,10],[52,35,9],[53,77,10],[66,8,9],[85,13,9]],
+  citosol:      [[63,60,22],[38,47,18],[78,62,18]]
 };
 
 /* =========================================================
@@ -693,14 +765,86 @@ function stopTour(showIntro){
   tour = { on: false, step: -1 };
   $('#traveler').hidden = true;
   $('#btnTour').textContent = '▶ Iniciar tour';
-  $('#tourStatus').innerHTML = 'Sigue a la <b>glucosa</b> o pulsa las paradas ① ② ③';
+  $('#tourStatus').innerHTML = 'Sigue a la <b>glucosa</b> ▶ o pulsa las paradas ① ② ③';
   if (showIntro) renderPanel('intro');
 }
 $('#btnTour').addEventListener('click', startTour);
 
-/* ATP (se completa en la fase 3) */
-function addATP(){}
-function resetATP(){}
+
+/* =========================================================
+   CONTADOR DE ATP
+   ========================================================= */
+const ATP_MAX = 38;
+const atp = { g: 0, m: 0 };
+function showATP(){
+  const total = atp.g + atp.m;
+  const n = $('#atpNum');
+  const from = +n.dataset.v || 0, to = total, t0 = performance.now(), dur = reduced ? 0 : 1100;
+  n.dataset.v = to;
+  (function tick(now){
+    const k = dur ? Math.min(1, (now - t0) / dur) : 1;
+    const v = Math.round(from + (to - from) * k);
+    n.textContent = (atp.m ? '~' : '') + v;
+    if (k < 1) requestAnimationFrame(tick);
+  })(t0);
+  $('#segG').style.width = (atp.g / ATP_MAX * 100) + '%';
+  $('#segM').style.width = (atp.m / ATP_MAX * 100) + '%';
+  $('#atpG').textContent = atp.g;
+  $('#atpM').textContent = atp.m ? '~' + atp.m : 0;
+  const m = $('#atpMeter'); m.classList.remove('bump'); void m.offsetWidth; m.classList.add('bump');
+}
+function addATP(where){
+  if (where === 'glucolisis') atp.g = 2;
+  if (where === 'mitocondria') atp.m = 30;
+  showATP();
+}
+function resetATP(){ atp.g = 0; atp.m = 0; showATP(); }
+
+/* =========================================================
+   SELECTOR DE INTENSIDAD
+   ========================================================= */
+const MODES = {
+  paseo: {
+    color: 'var(--mito)', title: '🚶 Paseo / ejercicio suave y largo',
+    text: `Se encienden las <b>gotas de grasa</b> y las <b>mitocondrias</b>. Los ácidos grasos van a la mitocondria
+           (<b>β-oxidación</b>) y se queman con O₂ (<b>respiración aeróbica</b>): es el combustible preferido en el ejercicio suave y largo.`,
+    yield: 95, speed: 25, yl: 'mucho ATP', sl: 'lento (necesita O₂)'
+  },
+  sprint: {
+    color: 'var(--blue)', title: '⚡ Sprint / esfuerzo máximo',
+    text: `Se encienden el <b>glucógeno</b> y el <b>citosol</b>. La glucólisis va a toda velocidad, pero el O₂ no llega a tiempo:
+           el piruvato se desvía a <b>lactato</b> (fermentación láctica), que regenera el NAD⁺ para que la glucólisis siga.`,
+    yield: 8, speed: 95, yl: 'poco ATP (2-3 por glucosa)', sl: 'muy rápido, sin esperar al O₂'
+  }
+};
+function buildGlows(){
+  const box = $('#glows');
+  for (const [cls, list] of Object.entries(ZONAS)) for (const [x, y, w] of list){
+    const g = document.createElement('span');
+    g.className = 'glow ' + cls;
+    Object.assign(g.style, { left: x + '%', top: y + '%', width: w + '%', aspectRatio: cls === 'citosol' ? '1.8' : '1' });
+    box.append(g);
+  }
+}
+function setMode(mode){
+  const cur = document.body.dataset.mode;
+  if (mode === cur) mode = null;                       // pulsar otra vez = desactivar
+  if (mode) document.body.dataset.mode = mode; else delete document.body.dataset.mode;
+  $$('.int-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  const c = $('#modeCard');
+  if (!mode){ c.hidden = true; return; }
+  const m = MODES[mode];
+  c.style.setProperty('--mc', m.color);
+  c.innerHTML = `<button class="x" aria-label="Cerrar y quitar el modo">×</button>
+    <h3>${m.title}</h3><p>${m.text}</p>
+    <div class="meters">
+      <span>Rendimiento</span><span class="m"><i style="width:${m.yield}%"></i></span><span>${m.yl}</span>
+      <span>Velocidad</span><span class="m"><i style="width:${m.speed}%"></i></span><span>${m.sl}</span>
+    </div>`;
+  c.hidden = false;
+  c.querySelector('.x').addEventListener('click', () => setMode(null));
+}
+$$('.int-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
 /* Diálogo del mito */
 $('#btnMito').addEventListener('click', () => $('#dlgMito').showModal());
@@ -734,6 +878,7 @@ $('#btnExpo').addEventListener('click', () => {
 });
 
 buildHotspots();
+buildGlows();
 renderPanel('intro');
 showScreen();
 </script>
