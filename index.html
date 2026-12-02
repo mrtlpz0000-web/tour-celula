@@ -210,15 +210,19 @@ body[data-mode="sprint"] .hotspot[data-stop="mitocondria"]{ opacity:.45; }
 .mode-card .m i{ display:block; height:100%; background:var(--mc); border-radius:99px; }
 .mode-card .x{ position:absolute; right:6px; top:4px; background:none; border:none; color:var(--muted); font-size:1.1rem; }
 
-/* ---------- Pantalla 2: Sala del Apagón ---------- */
-#apagon{ padding:10px 14px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+/* ---------- Pantalla 2: Sala del Apagón (versión visual) ---------- */
+#apagon{ padding:12px 16px; display:flex; flex-direction:column; gap:12px; overflow-y:auto; }
 #apagon[hidden]{ display:none!important; }
 .card{ background:linear-gradient(180deg, var(--card) 0%, var(--bg2) 100%); border:1px solid var(--line); border-radius:var(--radius); }
-.ap-head{ display:flex; align-items:center; gap:16px; flex:0 0 auto; }
-.ap-title{ flex:1; min-width:0; }
-.ap-title h2{ margin:0; font-size:1.35rem; }
-.ap-sub{ margin:2px 0 0; font-size:.88rem; color:var(--muted); }
+.ap-head{ display:flex; align-items:center; gap:14px; flex:0 0 auto; flex-wrap:wrap; }
+.ap-title h2{ margin:0; font-size:1.45rem; }
 .back{ text-decoration:none; color:var(--text); white-space:nowrap; }
+/* Ficha de la mutación: siempre visible */
+.mut-id{ display:flex; align-items:center; gap:8px; margin:0 auto; background:rgba(255,77,106,.08); border:1px solid rgba(255,77,106,.45); border-radius:14px; padding:6px 12px; }
+.mut-id > span:not(.arrow){ display:flex; flex-direction:column; line-height:1.15; }
+.mut-id small{ font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); }
+.mut-id b{ font-size:1rem; white-space:nowrap; }
+.mut-id .arrow{ color:var(--alarm); font-weight:900; font-size:1.2rem; }
 .switch{ display:flex; align-items:center; gap:10px; background:var(--card); border:2px solid var(--alarm); border-radius:999px; padding:6px 16px 6px 8px; font-weight:800; }
 .switch .track{ width:52px; height:28px; border-radius:99px; background:#4a2838; position:relative; transition:background .3s; }
 .switch .knob{ position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:left .3s; }
@@ -227,86 +231,63 @@ body[data-mode="sprint"] .hotspot[data-stop="mitocondria"]{ opacity:.45; }
 .switch[aria-checked="true"] .knob{ left:27px; }
 .switch[aria-checked="false"]{ animation:alarm 2.4s infinite; }
 
-.ap-grid{ flex:1 1 auto; min-height:0; display:grid; grid-template-columns:190px minmax(0,1fr) 390px; gap:12px; }
-.ladder{ display:flex; flex-direction:column; min-height:0; }
-.zoom-end{ font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--dim); text-align:center; padding:2px 0; }
-.ladder ol{ list-style:none; margin:4px 0; padding:0; flex:1; display:flex; flex-direction:column; gap:6px; position:relative; }
-.ladder ol::before{ content:""; position:absolute; left:26px; top:10px; bottom:10px; width:3px; background:linear-gradient(var(--alarm), #7a3cff); opacity:.5; }
-.lv-btn{ position:relative; width:100%; display:flex; align-items:center; gap:10px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px 10px 6px 6px; height:100%; }
-.lv-btn .ic{ width:40px; height:40px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center; background:#1a0a10; border:2px solid var(--line); font-size:1.2rem; }
-.lv-btn .t{ display:flex; flex-direction:column; line-height:1.15; }
-.lv-btn .t b{ font-size:.92rem; } .lv-btn .t small{ font-size:.7rem; color:var(--dim); }
-.lv-btn[aria-current="step"]{ border-color:var(--alarm); background:#3a1222; box-shadow:0 0 0 2px var(--alarm) inset; }
-.lv-btn[aria-current="step"] .ic{ border-color:var(--alarm); background:var(--alarm); }
-.lv-btn.seen .ic{ border-color:var(--alarm); }
-.lv-btn[disabled]{ opacity:.45; cursor:not-allowed; }
-.ladder li{ flex:1; min-height:0; }
+/* Cadena de pasos: del gen a la persona */
+.chain ol{ list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:4px; }
+.chain li{ flex:1; display:flex; align-items:center; gap:4px; }
+.chain li:not(:last-child)::after{ content:"→"; color:var(--dim); font-weight:900; }
+.step{ flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:6px 4px; font-weight:700; font-size:.85rem; }
+.step .ic{ font-size:1.5rem; line-height:1; }
+.step[aria-current="step"]{ background:var(--alarm); border-color:var(--alarm); color:#fff; transform:translateY(-2px); box-shadow:0 6px 18px rgba(255,77,106,.35); }
+.step.seen:not([aria-current]){ border-color:var(--alarm); }
+.step[disabled]{ opacity:.35; cursor:not-allowed; }
+.step{ transition:transform .2s, background .2s; }
+.chain-scale{ display:flex; justify-content:space-between; font-size:.7rem; color:var(--dim); text-transform:uppercase; letter-spacing:.1em; margin-top:4px; padding:0 4px; }
 
-.level-view{ min-height:0; overflow:auto; padding:14px 16px; position:relative; }
-.level-view:focus{ outline:none; }
-.lv-top{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.lv-top h3{ margin:0; font-size:1.3rem; }
-.scale{ font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; padding:3px 9px; border-radius:99px; background:#7a3cff; color:#fff; }
-.lv-body{ display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:14px; margin-top:10px; align-items:start; }
+/* Escena principal: una sola idea */
+.ap-stage{ flex:1 1 auto; min-height:0; overflow:auto; padding:18px 22px; position:relative; }
+.ap-stage:focus{ outline:none; }
+.lv{ display:grid; grid-template-columns:minmax(0,44%) minmax(0,1fr); gap:28px; align-items:center; min-height:100%; }
 .lv-fig{ margin:0; }
-.lv-fig .frame{ position:relative; background:#fff; border-radius:12px; overflow:hidden; aspect-ratio:1/1; display:grid; place-items:center; }
+.lv-fig .frame{ position:relative; background:#fff; border-radius:16px; overflow:hidden; aspect-ratio:4/3; display:grid; place-items:center; }
 .lv-fig .frame img{ width:100%; height:100%; object-fit:contain; display:block; }
 .lv-fig .frame.cover img{ object-fit:cover; }
-.lv-fig .frame.blocked img{ filter:grayscale(1) brightness(.75) contrast(1.1); }
-.lv-fig figcaption{ font-size:.76rem; color:var(--muted); margin-top:4px; }
-.stamp{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-12deg); border:4px solid var(--alarm); color:var(--alarm);
-  background:rgba(255,255,255,.88); font-weight:900; font-size:1.05rem; letter-spacing:.06em; padding:4px 12px; border-radius:8px; white-space:nowrap; }
-.lv-text .what{ font-size:1.05rem; margin:0 0 8px; }
-.lv-text .more{ font-size:.92rem; color:var(--muted); margin:6px 0; }
-.lv-text .more b{ color:var(--text); }
-.chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
-.chip{ font-size:.8rem; padding:3px 9px; border-radius:99px; background:var(--card2); border:1px solid var(--line); }
-.chip.bad{ border-color:var(--alarm); color:#ffc2cc; } .chip.good{ border-color:var(--ok); color:#c9f5d9; }
-.therefore{ margin-top:12px; padding:9px 12px; border-radius:10px; background:rgba(255,77,106,.1); border:1px solid rgba(255,77,106,.5); display:flex; align-items:center; gap:10px; justify-content:space-between; }
-.therefore p{ margin:0; font-weight:700; }
-.therefore .btn-primary{ white-space:nowrap; padding:8px 14px; font-size:.92rem; }
-.locked{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:100%; gap:10px; padding:10px 20px; }
-.locked h3{ margin:0; font-size:1.3rem; }
-.locked p{ max-width:520px; color:var(--muted); margin:0; }
-.locked .flow{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; align-items:center; font-weight:700; }
-
-.ap-side{ display:flex; flex-direction:column; gap:10px; min-height:0; }
-.ap-side .card{ padding:9px 12px; }
-.ap-side h3{ margin:0 0 4px; font-size:.95rem; }
-#chart{ width:100%; height:auto; max-height:140px; display:block; margin:0 auto; }
+.lv-fig .frame.blocked img{ filter:grayscale(1) brightness(.7); }
+.lv-fig figcaption{ font-size:.78rem; color:var(--dim); margin-top:5px; text-align:center; }
+.duo{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.duo .frame{ aspect-ratio:3/4; }
+.duo .tag{ text-align:center; font-weight:800; margin-top:6px; font-size:.95rem; }
+.duo .tag.ok{ color:var(--ok); } .duo .tag.bad{ color:var(--alarm); }
+.stamp{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-10deg); border:4px solid var(--alarm); color:var(--alarm);
+  background:rgba(255,255,255,.9); font-weight:900; font-size:1.15rem; letter-spacing:.05em; padding:5px 14px; border-radius:8px; white-space:nowrap; }
+.stamp.ok{ border-color:#1d9e55; color:#1d9e55; }
+.lv-text .lv-kick{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+.scale{ font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; padding:3px 10px; border-radius:99px; background:#7a3cff; color:#fff; }
+.lv-text h3{ margin:0 0 14px; font-size:2rem; line-height:1.12; }
+.points{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.points li{ display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:center; font-size:1.12rem; }
+.points .pi{ width:44px; height:44px; border-radius:12px; background:var(--card2); border:1px solid var(--line); display:grid; place-items:center; font-size:1.4rem; }
+.lv-text details.experto{ --pc:var(--alarm); margin-top:16px; }
+.lv-nav{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:18px; }
+.lv-nav .btn-primary{ margin-left:auto; }
+/* Pantalla bloqueada */
+.locked{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; min-height:100%; gap:14px; }
+.locked h3{ margin:0; font-size:2rem; }
+.locked p{ max-width:560px; color:var(--muted); margin:0; font-size:1.1rem; }
+.locked .btn-alarm{ border:none; font-size:1.1rem; padding:12px 24px; }
+/* Conclusión */
+.chart-box{ background:#1a0a10; border:1px solid var(--line); border-radius:16px; padding:12px 14px; }
+.chart-box h4{ margin:0 0 4px; font-size:1rem; }
+#chart{ width:100%; height:auto; display:block; }
 #chart text{ font-family:var(--font); }
-.timeline{ display:flex; align-items:center; gap:8px; }
-.timeline input{ flex:1; accent-color:var(--alarm); }
-.timeline output{ font-variant-numeric:tabular-nums; font-weight:800; min-width:52px; text-align:right; font-size:.88rem; }
-.play{ padding:4px 11px; }
-.readout{ font-size:.8rem; margin:3px 0 0; min-height:3.4em; line-height:1.3; }
-.ap-side .note{ margin:2px 0 0; font-size:.72rem; }
-.compare{ flex:1 1 auto; min-height:0; overflow:auto; }
-.cmp-grid{ display:grid; grid-template-columns:auto 1fr 1fr; gap:3px 8px; align-items:center; font-size:.8rem; }
-.cmp-grid .hd{ font-weight:800; text-align:center; font-size:.82rem; }
-.cmp-grid .hd.ok{ color:var(--ok); } .cmp-grid .hd.bad{ color:var(--alarm); }
-.cmp-grid .rl{ color:var(--muted); font-size:.75rem; }
-.cmp-grid .c{ text-align:center; line-height:1.2; }
-.glyw{ display:flex; flex-direction:column; align-items:center; gap:1px; }
-.glyw small{ font-size:.72rem; }
-.gly{ width:100%; height:10px; border-radius:99px; background:#120509; overflow:hidden; border:1px solid var(--line); }
-.gly i{ display:block; height:100%; background:var(--amber); transition:width .3s; }
-.gly.full i{ background:repeating-linear-gradient(45deg, var(--amber) 0 6px, #b8860b 6px 12px); }
-
-.ap-close{ flex:0 0 auto; display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--alarm); border-radius:12px; padding:8px 14px; }
-.ap-close p{ margin:0; }
-.ap-close .key{ flex:0 0 38%; font-size:.98rem; }
-.ap-close .manage{ flex:1; font-size:.8rem; line-height:1.3; color:var(--muted); }
-.ap-close .manage b{ color:var(--text); }
-html.expo .lv-btn small, html.expo .zoom-end, html.expo .ap-sub{ display:none; }
-html.expo .ap-close .manage{ font-size:.78rem; }
-html.expo .lv-btn .ic{ width:34px; height:34px; font-size:1rem; }
-html.expo .ap-grid{ grid-template-columns:200px minmax(0,1fr) 400px; }
-html.expo .lv-body{ grid-template-columns:minmax(0,36%) minmax(0,1fr); }
-.ap-grid{ min-height:430px; }
-#apagon{ overflow-y:auto; }
-.ladder li{ overflow:hidden; }
-body.mutated #apagon{ background:radial-gradient(900px 500px at 50% 40%, rgba(255,77,106,.12), transparent 70%); }
+.chart-box .note{ margin:4px 0 0; }
+.key{ font-size:1.45rem; font-weight:800; line-height:1.25; margin:0 0 14px; }
+.key span{ color:var(--alarm); }
+.tips{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 4px; }
+.tips span{ background:var(--card2); border:1px solid var(--ok); border-radius:12px; padding:7px 11px; font-weight:700; font-size:.95rem; }
+body.mutated #apagon{ background:radial-gradient(900px 500px at 50% 40%, rgba(255,77,106,.10), transparent 70%); }
+html.expo .lv-text h3{ font-size:1.75rem; }
+html.expo .mut-id small{ display:none; }
 
 /* Glucosa viajera */
 .traveler{
@@ -416,7 +397,6 @@ dialog .close{ float:right; background:none; border:none; font-size:1.4rem; colo
 .stop-list{ display:none; list-style:none; margin:0; padding:0; gap:8px; flex-direction:column; }
 .stop-list button{ width:100%; display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--c); border-radius:12px; padding:10px 12px; font-weight:700; text-align:left; }
 .stop-list b{ width:30px; height:30px; border-radius:50%; background:var(--c); color:#1a0a10; display:grid; place-items:center; }
-.quiz-btn{ white-space:nowrap; }
 #quiz fieldset{ border:1px solid var(--line); border-radius:12px; margin:0 0 12px; padding:10px 14px; }
 #quiz legend{ font-weight:800; padding:0 6px; }
 #quiz label{ display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border-radius:8px; cursor:pointer; }
@@ -462,16 +442,16 @@ dialog .close{ float:right; background:none; border:none; font-size:1.4rem; colo
   .panel-nav{ position:static; }
   #apagon{ overflow:visible; padding:10px; }
   .ap-head{ flex-wrap:wrap; }
-  .ap-grid{ display:flex; flex-direction:column; }
-  .ladder ol{ display:grid; grid-template-columns:1fr 1fr; }
-  .ladder ol::before, .zoom-end{ display:none; }
-  .lv-btn .ic{ width:32px; height:32px; font-size:1rem; }
-  .level-view{ overflow:visible; }
-  .lv-body{ grid-template-columns:1fr; }
-  .lv-fig .frame{ aspect-ratio:4/3; }
-  .therefore{ flex-direction:column; align-items:stretch; }
-  .ap-close{ flex-direction:column; align-items:stretch; }
-  .ap-close .key{ flex:none; }
+  .mut-id{ margin:0; flex-wrap:wrap; width:100%; justify-content:center; }
+  .chain ol{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .chain li::after{ display:none; }
+  .step{ font-size:.75rem; }
+  .ap-stage{ overflow:visible; padding:14px; }
+  .lv{ grid-template-columns:1fr; gap:14px; }
+  .lv-text h3{ font-size:1.5rem; }
+  .points li{ font-size:1rem; }
+  .lv-nav{ flex-direction:column-reverse; align-items:stretch; }
+  .lv-nav .btn-primary{ margin-left:0; }
 }
 /* =========================================================
    5. IMPRESIÓN: 2 páginas A4 apaisadas
@@ -598,52 +578,27 @@ dialog .close{ float:right; background:none; border:none; font-size:1.4rem; colo
   <section id="apagon" class="screen" hidden aria-labelledby="apagon-h">
     <div class="ap-head">
       <div class="ap-title">
-        <div class="p-kicker" style="--pc:var(--alarm)">Sala 2 · El fallo</div>
-        <h2 id="apagon-h">⚠️ Sala del Apagón: cuando falla el almacén</h2>
-        <p class="ap-sub">Enfermedad de <b>McArdle</b> (glucogenosis tipo V). Afecta a la parada <b style="color:var(--amber)">①</b> y deja sin combustible a la <b style="color:var(--blue)">②</b> y a la <b style="color:var(--mito)">③</b>.</p>
+        <div class="p-kicker" style="--pc:var(--alarm)">Sala 2 · Cuando algo falla</div>
+        <h2 id="apagon-h">⚠️ Sala del Apagón</h2>
+      </div>
+      <div class="mut-id" role="group" aria-label="La mutación de esta sala">
+        <span><small>Gen mutado</small><b>🧬 PYGM</b></span><span class="arrow" aria-hidden="true">→</span>
+        <span><small>Enzima que falla</small><b>🔧 Miofosforilasa</b></span><span class="arrow" aria-hidden="true">→</span>
+        <span><small>Enfermedad</small><b>⚠️ McArdle</b></span>
       </div>
       <button class="switch" id="mutSwitch" role="switch" aria-checked="false">
         <span class="track" aria-hidden="true"><span class="knob"></span></span>
         <span class="sw-lbl">Activar la mutación</span>
       </button>
-      <a class="btn-ghost back" href="#central">← Volver a la Central</a>
+      <a class="btn-ghost back" href="#central">← La Central</a>
     </div>
 
-    <div class="ap-grid">
-      <nav class="ladder" aria-label="Zoom por niveles: del gen a la persona">
-        <div class="zoom-end">🔬 Molecular</div>
-        <ol id="ladder"></ol>
-        <div class="zoom-end">🔭 Persona entera</div>
-      </nav>
+    <nav class="chain" aria-label="Del gen a la persona: pasos">
+      <ol id="chain"></ol>
+      <div class="chain-scale" aria-hidden="true"><span>🔬 Molécula</span><span>Persona 🧍</span></div>
+    </nav>
 
-      <article class="level-view card" id="levelView" aria-live="polite" tabindex="-1"></article>
-
-      <div class="ap-side">
-        <section class="card chart-card" aria-labelledby="chart-h">
-          <h3 id="chart-h">⏱️ ATP disponible en el músculo al correr</h3>
-          <svg id="chart" viewBox="0 0 420 172" role="img" aria-labelledby="chart-desc"><desc id="chart-desc">Gráfica cualitativa del ATP disponible frente al tiempo de ejercicio, de 0 a 15 minutos. En la persona sana el ATP se mantiene estable. En la persona con McArdle cae en los primeros minutos y se recupera hacia los 10 minutos (segundo aliento).</desc></svg>
-          <div class="timeline">
-            <button class="btn-ghost play" id="btnPlay" aria-label="Reproducir la línea de tiempo">▶</button>
-            <label class="sr-only" for="tSlider">Minuto de ejercicio</label>
-            <input type="range" id="tSlider" min="0" max="15" step="0.25" value="0">
-            <output id="tOut" for="tSlider">0 min</output>
-          </div>
-          <p class="readout" id="readout" aria-live="polite"></p>
-          <p class="note">Esquema cualitativo, no datos reales.</p>
-        </section>
-        <section class="card compare" aria-labelledby="cmp-h">
-          <h3 id="cmp-h">⚖️ Célula sana / Célula con McArdle</h3>
-          <div class="cmp-grid" id="compare"></div>
-          <p class="note">Barras ilustrativas: siguen la línea de tiempo de arriba.</p>
-        </section>
-      </div>
-    </div>
-
-    <div class="ap-close">
-      <p class="key">🔑 <b>«Un solo cambio en el ADN → una enzima que no funciona → un almacén lleno que no se puede abrir.»</b></p>
-      <p class="manage">🩺 <b>Qué pueden hacer los pacientes:</b> ejercicio aeróbico <b>moderado y regular</b> (mejora la tolerancia al esfuerzo); evitar esfuerzos máximos o mantenidos; tomar algo de azúcar antes del ejercicio puede ayudar. <i>Siempre con supervisión médica.</i></p>
-      <button class="btn-primary quiz-btn" data-open="dlgQuiz">🎓 ¿Has entendido la central?</button>
-    </div>
+    <article class="ap-stage card" id="levelView" aria-live="polite" tabindex="-1"></article>
   </section>
 </main>
 
@@ -779,9 +734,8 @@ const STOPS = {
     title: 'Bienvenida a la Central',
     html: () => `
       <div class="esencial"><span class="lbl">Lo esencial</span>
-        <p>Una persona acaba de empezar a hacer ejercicio. Tú has entrado en una de sus <b>fibras musculares</b>.
-        Cada contracción gasta <b>ATP</b>, la «moneda energética» de la célula, y el músculo solo guarda ATP para
-        <b>unos segundos</b> de esfuerzo: tiene que fabricarlo continuamente.</p>
+        <p>Estás dentro de una <b>fibra muscular</b> de alguien que hace ejercicio. Cada contracción gasta <b>ATP</b>,
+        la «moneda energética» de la célula, y hay que fabricarlo sin parar.</p>
       </div>
       <ul class="facts">
         <li><h3>▶ Haz el tour</h3><p>Sigue a la <b>glucosa</b> desde el almacén hasta convertirse en ATP.</p></li>
@@ -807,11 +761,11 @@ const STOPS = {
         <p>Es la <b>despensa</b> de la célula. Guarda la glucosa en forma de <b>glucógeno</b> y la grasa en <b>gotas lipídicas</b>,
         listas para cuando el músculo necesite energía.</p></div>
       <figure class="fig"><div class="frame">${img('reservas', 'Fotografía de microscopio electrónico de una fibra muscular: miles de puntitos negros (gránulos de glucógeno) entre zonas grises lisas (miofibrillas) y óvalos grises (mitocondrias).')}</div>
-        <figcaption>Así se ve de verdad (microscopio electrónico): <b>cada puntito negro es un gránulo de glucógeno</b>. Las zonas grises lisas son miofibrillas y los óvalos grises, mitocondrias.</figcaption></figure>
+        <figcaption>Así se ve de verdad (microscopio electrónico): <b>cada puntito negro es un gránulo de glucógeno</b>.</figcaption></figure>
       <ul class="facts">
-        <li><h3>📍 Dónde está</h3><p>Dispersos por el citosol, entre las miofibrillas y cerca de las mitocondrias. En la imagen de la célula: los racimos de puntitos amarillos (glucógeno) y las esferas amarillas brillantes (grasa). No tienen membrana.</p></li>
-        <li><h3>⚙️ Qué hace</h3><p>Almacenar combustible para cuando la célula lo necesite.</p></li>
-        <li><h3>⚡ Su papel en la energía</h3><p>Al empezar a moverte, la enzima <b>miofosforilasa</b> va soltando glucosa del glucógeno, que entra directamente en la glucólisis (parada ②). Los <b>ácidos grasos</b> de la grasa van a «quemarse» en la mitocondria (parada ③).</p></li>
+        <li><h3>📍 Dónde está</h3><p>Flotando en el citosol, entre las miofibrillas. En la célula: puntitos amarillos (glucógeno) y esferas brillantes (grasa).</p></li>
+        <li><h3>⚙️ Qué hace</h3><p>Guardar combustible para cuando haga falta.</p></li>
+        <li><h3>⚡ Su papel en la energía</h3><p>La enzima <b>miofosforilasa</b> suelta glucosa del glucógeno → va a la glucólisis ②. La grasa da ácidos grasos → van a la mitocondria ③.</p></li>
       </ul>
       <details class="experto"><summary>🔬 Para curiosos (modo experto)</summary>
         <h4>Inclusiones citoplasmáticas</h4>
@@ -852,9 +806,9 @@ const STOPS = {
         </div></div>
         <figcaption>Fondo: interior de una célula (el citosol). Encima, esquema de la glucólisis.</figcaption></figure>
       <ul class="facts">
-        <li><h3>📍 Dónde está</h3><p>Ocupa el interior de la célula, entre la membrana plasmática y la nuclear. En la imagen de la célula: el medio translúcido que rodea las miofibrillas y los orgánulos.</p></li>
-        <li><h3>⚙️ Qué hace</h3><p>Es el lugar donde ocurren muchas reacciones del metabolismo: glucólisis, fermentaciones, síntesis de proteínas en los ribosomas…</p></li>
-        <li><h3>⚡ Su papel en la energía</h3><p><b>1 glucosa (6 C) → 2 piruvatos (3 C)</b>, con un balance neto de <b>2 ATP + 2 NADH</b>. Después, el piruvato llega a un <b>cruce de caminos</b>: con oxígeno va a la mitocondria; en un sprint se convierte en lactato.</p></li>
+        <li><h3>📍 Dónde está</h3><p>Todo el interior de la célula, alrededor de los orgánulos.</p></li>
+        <li><h3>⚙️ Qué hace</h3><p>Es el lugar donde ocurren muchas reacciones del metabolismo.</p></li>
+        <li><h3>⚡ Su papel en la energía</h3><p><b>Glucólisis:</b> 1 glucosa → 2 piruvatos + <b>2 ATP</b>. Con O₂, el piruvato va a la mitocondria; en un sprint, se convierte en lactato.</p></li>
       </ul>
       <details class="experto"><summary>🔬 Para curiosos (modo experto)</summary>
         <h4>Composición</h4>
@@ -880,31 +834,32 @@ const STOPS = {
     title: 'Mitocondria: la central eléctrica',
     html: () => `
       <div class="esencial"><span class="lbl">Lo esencial</span>
-        <p>Es la <b>central eléctrica</b> de la célula. Con el <b>oxígeno</b> que respiras, «quema» del todo los combustibles hasta
-        CO₂ y agua y fabrica la mayor parte del ATP: <b>unas 15 veces más</b> que la glucólisis sola.</p></div>
+        <p>La <b>central eléctrica</b>: con el <b>oxígeno</b> que respiras quema el combustible y fabrica casi todo el ATP,
+        <b>unas 15 veces más</b> que la glucólisis.</p></div>
       <figure class="fig"><div class="frame">${img('mitocondria', 'Dibujo de una mitocondria cortada: membrana externa lila, membrana interna naranja con pliegues (crestas), matriz interior con ADN circular y ribosomas. Etiquetas en inglés.')}
         ${MITO_MARKS.map(m => `<span class="mk${m.h ? ' h' : ''}" style="left:${m.x}%;top:${m.y}%" title="${m.t}" aria-hidden="true">${m.n}</span>`).join('')}</div>
-        <figcaption>Etiquetas de la imagen en español:</figcaption>
-        <ul class="legend">
-          <li><i>Outer membrane</i> = membrana externa</li><li><i>Inner membrane</i> = membrana interna</li>
-          <li><i>Cristae</i> = crestas (pliegues de la membrana interna)</li><li><i>Matrix</i> = matriz</li>
-          <li><i>Intermembrane space</i> = espacio intermembranoso</li><li><i>Ribosomes</i> = ribosomas (mitorribosomas)</li>
-          <li><i>Mitochondrial DNA</i> = ADN mitocondrial</li>
-        </ul></figure>
+        <figcaption>① ② ③ en la matriz · ④ ⑤ en las crestas · H⁺ entre las dos membranas (detalles en «Para curiosos»).</figcaption></figure>
       <ul class="facts">
-        <li><h3>📍 Dónde está</h3><p>Hay muchísimas, entre las miofibrillas y bajo la membrana; tienen forma alargada. En la imagen de la célula: los óvalos naranjas con pliegues por dentro.</p></li>
-        <li><h3>⚙️ Qué hace</h3><p>Producir la mayor parte del ATP de la célula mediante la <b>respiración celular</b>, degradando completamente los combustibles hasta <b>CO₂ y H₂O</b> usando <b>O₂</b>.</p></li>
-        <li><h3>⚡ Su papel en la energía, paso a paso</h3>
-          <ol class="steps">
+        <li><h3>📍 Dónde está</h3><p>Muchísimas, entre las miofibrillas. En la célula: los óvalos naranjas con pliegues.</p></li>
+        <li><h3>⚙️ Qué hace</h3><p>Fabricar la mayor parte del ATP: es la <b>respiración celular</b>.</p></li>
+        <li><h3>⚡ Su papel en la energía</h3><p>Quema piruvato y ácidos grasos con <b>O₂</b> → CO₂ + H₂O + <b>~30-38 ATP</b> por glucosa.</p></li>
+      </ul>
+      <details class="experto"><summary>🔬 Para curiosos (modo experto)</summary>
+        <h4>Paso a paso (números de la imagen)</h4>
+        <ol class="steps">
             <li><b class="n">1</b><span><b>Descarboxilación oxidativa</b> (matriz): piruvato → <b>acetil-CoA</b> + CO₂ + NADH.</span></li>
             <li><b class="n">2</b><span><b>β-oxidación</b> (matriz): los ácidos grasos se trocean en acetil-CoA + electrones (NADH, FADH₂).</span></li>
             <li><b class="n">3</b><span><b>Ciclo de Krebs</b> (matriz): el acetil-CoA se oxida del todo → <b>CO₂</b> (el que exhalas) + NADH + FADH₂ + un poco de ATP.</span></li>
             <li><b class="n">4</b><span><b>Cadena de transporte de electrones</b> (membrana interna): NADH y FADH₂ ceden sus electrones y se bombean <b>protones (H⁺)</b> al espacio intermembranoso. El aceptor final es el <b>O₂</b>, que forma <b>H₂O</b>.</span></li>
             <li><b class="n">5</b><span><b>ATP-sintasa</b>: los protones vuelven a la matriz a través de ella (como el agua que mueve la turbina de una presa) y su paso fabrica <b>ATP</b>.</span></li>
-          </ol></li>
-      </ul>
-      <p class="note">Rendimiento: ~30-38 ATP por glucosa con la respiración completa, frente a 2 ATP de la glucólisis sola. Los libros de texto clásicos dan 36-38 ATP; las estimaciones actuales, ~30-32.</p>
-      <details class="experto"><summary>🔬 Para curiosos (modo experto)</summary>
+          </ol>
+        <p class="note">Traducción de las etiquetas de la imagen:</p>
+        <ul class="legend">
+          <li><i>Outer membrane</i> = membrana externa</li><li><i>Inner membrane</i> = membrana interna</li>
+          <li><i>Cristae</i> = crestas (pliegues de la membrana interna)</li><li><i>Matrix</i> = matriz</li>
+          <li><i>Intermembrane space</i> = espacio intermembranoso</li><li><i>Ribosomes</i> = ribosomas (mitorribosomas)</li>
+          <li><i>Mitochondrial DNA</i> = ADN mitocondrial</li>
+        </ul>
         <figure class="fig"><div class="frame">${img('mitocondria-microscopio', 'Fotografía en blanco y negro de una mitocondria al microscopio electrónico, con muchas crestas paralelas en su interior.')}</div>
           <figcaption>Mitocondria real vista al microscopio electrónico: se ven perfectamente las crestas.</figcaption></figure>
         <h4>Estructura</h4>
@@ -1077,14 +1032,12 @@ function resetATP(){ atp.g = 0; atp.m = 0; showATP(); }
 const MODES = {
   paseo: {
     color: 'var(--mito)', title: '🚶 Paseo / ejercicio suave y largo',
-    text: `Se encienden las <b>gotas de grasa</b> y las <b>mitocondrias</b>. Los ácidos grasos van a la mitocondria
-           (<b>β-oxidación</b>) y se queman con O₂ (<b>respiración aeróbica</b>): es el combustible preferido en el ejercicio suave y largo.`,
+    text: `Se encienden la <b>grasa</b> y las <b>mitocondrias</b>: los ácidos grasos se queman con O₂.`,
     yield: 95, speed: 25, yl: 'mucho ATP', sl: 'lento (necesita O₂)'
   },
   sprint: {
     color: 'var(--blue)', title: '⚡ Sprint / esfuerzo máximo',
-    text: `Se encienden el <b>glucógeno</b> y el <b>citosol</b>. La glucólisis va a toda velocidad, pero el O₂ no llega a tiempo:
-           el piruvato se desvía a <b>lactato</b> (fermentación láctica), que regenera el NAD⁺ para que la glucólisis siga.`,
+    text: `Se encienden el <b>glucógeno</b> y el <b>citosol</b>: el O₂ no llega a tiempo y el piruvato se convierte en <b>lactato</b>.`,
     yield: 8, speed: 95, yl: 'poco ATP (2-3 por glucosa)', sl: 'muy rápido, sin esperar al O₂'
   }
 };
@@ -1150,96 +1103,137 @@ $('#btnExpo').addEventListener('click', () => {
 
 
 /* =========================================================
-   SALA DEL APAGÓN — ENFERMEDAD DE McARDLE
+   SALA DEL APAGÓN — ENFERMEDAD DE McARDLE (gen PYGM)
+   Una idea por pantalla: título + 2 frases + imagen.
+   El detalle científico va en «Para curiosos».
    ========================================================= */
 const LEVELS = [
-  { icon: '🧬', name: 'Gen', scale: 'Molecular · ADN',
-    fig: () => `<div class="frame">${img('adn', 'Doble hélice de ADN en 3D.')}</div><figcaption>El ADN guarda la «receta» de cada proteína.</figcaption>`,
-    what: `Mutación en <b>las dos copias</b> del gen <b>PYGM</b> (cromosoma 11), el que lleva las instrucciones para fabricar la enzima miofosforilasa.`,
-    more: `<p class="more">Herencia <b>autosómica recesiva</b>: se hereda una copia alterada de cada progenitor. Los <b>portadores</b> de una sola copia no tienen síntomas.</p>
-      <div class="chips"><span class="chip good">1 copia alterada → portador, sin síntomas</span><span class="chip bad">2 copias alteradas → enfermedad de McArdle</span></div>
-      <p class="more">Es una enfermedad rara: aprox. <b>1 de cada 100.000 personas</b>; en España se han estimado cifras de <b>~1 de cada 140.000</b>.</p>`,
-    next: 'Por tanto… la «receta» de la enzima está mal escrita.' },
-  { icon: '🔧', name: 'Proteína / enzima', scale: 'Molecular · proteína',
+  { icon: '🧬', name: 'Gen', scale: 'Molécula · ADN',
+    title: 'Un error en el gen PYGM',
+    fig: () => `<div class="frame">${img('adn', 'Doble hélice de ADN en 3D.')}</div><figcaption>ADN: aquí está la «receta» de cada proteína.</figcaption>`,
+    points: [['📍', 'Está en el <b>cromosoma 11</b> y guarda la receta de la enzima <b>miofosforilasa</b>.'],
+             ['✌️', 'Hay que heredar <b>las dos copias</b> alteradas, una de cada progenitor. Con una sola no hay síntomas.']],
+    more: `<p>Herencia <b>autosómica recesiva</b>: los portadores de una sola copia no tienen síntomas.</p>
+           <p>Enfermedad rara: aprox. <b>1 de cada 100.000 personas</b>; en España se han estimado cifras de ~1 de cada 140.000.</p>`,
+    what: 'Mutación en las dos copias del gen <b>PYGM</b> (cromosoma 11). Herencia autosómica recesiva.' },
+  { icon: '🔧', name: 'Enzima', scale: 'Molécula · proteína',
+    title: 'La enzima miofosforilasa no funciona',
     fig: () => `<div class="frame">${img('enzima', 'Modelo de cintas de una proteína, con hélices de colores.')}</div><figcaption>Representación de una enzima (imagen ilustrativa).</figcaption>`,
-    what: `La enzima <b>miofosforilasa</b> (la glucógeno fosforilasa del músculo) <b>no funciona</b>.`,
-    more: `<p class="more">Recuerda la parada ①: es la enzima que rompe los enlaces α(1→4) del glucógeno y libera glucosa-1-fosfato.</p>
-      <p class="more">Solo afecta al <b>músculo</b>: la enzima del <b>hígado</b> es otra versión y funciona bien.</p>`,
-    next: 'Por tanto… nadie puede abrir el almacén de glucógeno.' },
-  { icon: '🍬', name: 'Reservas y citosol', scale: 'Celular · inclusiones',
-    fig: () => `<div class="frame cover blocked">${img('reservas', 'Fotografía de microscopio electrónico de una fibra muscular llena de gránulos de glucógeno, en gris y marcada como bloqueada.')}<span class="stamp">🔒 BLOQUEADO</span></div><figcaption>Los gránulos de glucógeno siguen ahí… pero no se pueden usar.</figcaption>`,
-    what: `El músculo <b>no puede romper su glucógeno</b>: no se libera glucosa-1-fosfato y el glucógeno <b>se acumula</b>.`,
-    more: `<div class="chips"><span class="chip">Glucógeno</span><span class="chip bad">✗ miofosforilasa</span><span class="chip bad">glucosa-1-fosfato</span><span class="chip bad">glucólisis</span></div>
-      <p class="more">Es <b>un almacén lleno que no se puede abrir</b>: la célula tiene combustible, pero no puede usarlo.</p>`,
-    next: 'Por tanto… la glucólisis del citosol se queda sin combustible.' },
-  { icon: '🔋', name: 'Célula sin ATP', scale: 'Celular · citosol y mitocondria',
-    fig: () => `<div class="frame cover blocked">${img('citosol-glucolisis', 'Interior de una célula (citosol) en gris, marcado como sin combustible.')}<span class="stamp">🪫 SIN COMBUSTIBLE</span></div><figcaption>El citosol, donde debería ocurrir la glucólisis.</figcaption>`,
-    what: `Al empezar a moverse o en esfuerzos intensos, la <b>glucólisis se queda sin combustible</b>, <b>no se produce lactato</b> y <b>falta ATP</b>.`,
-    more: `<div class="chips"><span class="chip bad">② glucólisis: casi parada</span><span class="chip bad">lactato: no se produce</span><span class="chip bad">ATP: falta</span></div>
-      <p class="more">Las mitocondrias <b>sí funcionan</b>, pero sin glucosa del glucógeno no les llega piruvato. Más tarde podrán usar la <b>glucosa y los ácidos grasos que trae la sangre</b> (mira el «segundo aliento» en la gráfica).</p>`,
-    next: 'Por tanto… las miofibrillas no tienen ATP para contraerse bien.' },
-  { icon: '💪', name: 'Músculo y riñón', scale: 'Órganos',
-    fig: () => `<div class="frame">${img('rinon', 'Riñón cortado por la mitad, con sus vasos sanguíneos.')}</div><figcaption>El riñón filtra la sangre… también la mioglobina que sale del músculo dañado.</figcaption>`,
-    what: `💪 <b>Músculo:</b> fatiga precoz, dolor, calambres y contracturas en los primeros minutos. Si se fuerza, las fibras se rompen (<b>rabdomiólisis</b>) y liberan a la sangre <b>mioglobina</b> y la enzima <b>creatina quinasa (CK)</b>.`,
-    more: `<p class="more">🫘 <b>Riñón:</b> la mioglobina se filtra en la orina → <b>orina oscura</b> (rojo-marrón). En casos graves puede <b>dañar los riñones</b>.</p>`,
-    next: 'Por tanto… la persona entera nota que no tolera el ejercicio.' },
+    points: [['🔑', 'Es la <b>«llave» del almacén</b> de glucógeno del músculo. Sin ella, no se abre.'],
+             ['✅', 'Solo falla en el <b>músculo</b>: el hígado usa otra versión de la enzima, que funciona bien.']],
+    more: `<p>La miofosforilasa (glucógeno fosforilasa del músculo) rompe los enlaces α(1→4) de los extremos del glucógeno y libera <b>glucosa-1-fosfato</b> (recuerda la parada ①).</p>`,
+    what: 'La enzima <b>miofosforilasa</b> no funciona. Solo afecta al músculo (la del hígado es otra versión).' },
+  { icon: '🍬', name: 'Almacén', scale: 'Célula · reservas',
+    title: 'Un almacén lleno… pero cerrado',
+    fig: () => `<div class="duo">
+        <div><div class="frame cover">${img('reservas', 'Glucógeno en una célula sana, al microscopio electrónico.')}<span class="stamp ok">✅ SE ABRE</span></div><div class="tag ok">Célula sana</div></div>
+        <div><div class="frame cover blocked">${img('reservas', 'Glucógeno en una célula con McArdle, en gris y marcado como cerrado.')}<span class="stamp">🔒 CERRADO</span></div><div class="tag bad">Con McArdle</div></div>
+      </div><figcaption>Cada puntito negro es un gránulo de glucógeno.</figcaption>`,
+    points: [['🔒', 'El músculo <b>no puede romper su glucógeno</b>: no sale glucosa y el glucógeno se acumula.'],
+             ['⛽', 'La célula <b>tiene combustible, pero no puede usarlo</b>.']],
+    more: `<p>Sin miofosforilasa no se libera glucosa-1-fosfato, así que no entra nada en la glucólisis del citosol.</p>`,
+    what: 'El músculo <b>no puede romper su glucógeno</b>: no se libera glucosa-1-fosfato y el glucógeno se acumula.' },
+  { icon: '🔋', name: 'Célula', scale: 'Célula · citosol',
+    title: 'La célula se queda sin energía',
+    fig: () => `<div class="frame cover blocked">${img('citosol-glucolisis', 'Interior de una célula (citosol) en gris, marcado como sin ATP.')}<span class="stamp">🪫 SIN ATP</span></div><figcaption>El citosol, donde debería ocurrir la glucólisis.</figcaption>`,
+    points: [['🪫', 'Sin glucosa, la <b>glucólisis se para</b>: falta <b>ATP</b> y no se produce lactato.'],
+             ['🏭', 'Las <b>mitocondrias funcionan</b>, pero al principio no les llega combustible.']],
+    more: `<p>Ocurre al empezar a moverse o en esfuerzos intensos. Más adelante, la sangre traerá glucosa y ácidos grasos que las mitocondrias sí pueden usar (el «segundo aliento», al final del recorrido).</p>`,
+    what: 'Al empezar a moverse, la <b>glucólisis se queda sin combustible</b>, no se produce lactato y <b>falta ATP</b>.' },
+  { icon: '💪', name: 'Músculo', scale: 'Órganos · músculo y riñón',
+    title: 'El músculo duele… y el riñón lo nota',
+    fig: () => `<div class="frame">${img('rinon', 'Riñón cortado por la mitad, con sus vasos sanguíneos.')}</div><figcaption>El riñón filtra la sangre… también lo que sale del músculo dañado.</figcaption>`,
+    points: [['💪', '<b>Fatiga, dolor, calambres y contracturas</b> en los primeros minutos.'],
+             ['🫘', 'Si se fuerza, las fibras se rompen (<b>rabdomiólisis</b>): la mioglobina llega a la orina, que sale <b>oscura</b>.']],
+    more: `<p>Las fibras rotas liberan a la sangre <b>mioglobina</b> y la enzima <b>creatina quinasa (CK)</b>. La mioglobina se filtra en la orina (color rojo-marrón) y, en casos graves, puede dañar los riñones.</p>`,
+    what: 'Fatiga, dolor, calambres. Si se fuerza: <b>rabdomiólisis</b> → mioglobina → <b>orina oscura</b>; puede dañar el riñón.' },
   { icon: '🧍', name: 'Persona', scale: 'Organismo',
-    fig: () => `<div class="frame">${img('persona-ejercicio', 'Figura humana corriendo, con el esqueleto y los músculos iluminados.')}</div><figcaption>Correr, subir escaleras o cargar peso se vuelve difícil.</figcaption>`,
-    what: `<b>Intolerancia al ejercicio</b>: le cuesta subir escaleras deprisa, correr o cargar peso. Suele empezar en la <b>infancia</b>, pero a menudo se diagnostica tarde.`,
-    more: `<p class="more">🌬️ <b>«Segundo aliento»:</b> si baja el ritmo o descansa un poco, tras unos <b>~10 minutos</b> puede seguir con ejercicio moderado con mucho menos dolor. El aumento del riego sanguíneo trae al músculo <b>glucosa de la sangre</b> (que viene del hígado) y <b>ácidos grasos</b>, que las mitocondrias sí pueden usar.</p>
-      <p class="more">Es la prueba de que <b>todo el sistema está conectado</b>: si un camino falla, la célula depende de los otros.</p>
-      <p class="more">📚 Conexión con el temario: gen (<b>ácidos nucleicos</b>) → enzima (<b>proteínas</b>) → glucógeno (<b>glúcidos</b>) → orgánulos (<b>organización celular</b>).</p>`,
-    next: null }
+    title: 'No tolera el ejercicio intenso',
+    fig: () => `<div class="frame">${img('persona-ejercicio', 'Figura humana corriendo, con el esqueleto y los músculos iluminados.')}</div>`,
+    points: [['🏃', 'Correr, subir escaleras deprisa o cargar peso le cuesta mucho.'],
+             ['🧒', 'Suele empezar en la <b>infancia</b>, pero a menudo se diagnostica tarde.']],
+    more: `<p>El conjunto de síntomas se llama <b>intolerancia al ejercicio</b>. Recorrido completo: gen (ácidos nucleicos) → enzima (proteínas) → glucógeno (glúcidos) → célula (organización celular) → persona.</p>`,
+    what: '<b>Intolerancia al ejercicio</b> (correr, subir escaleras, cargar peso). Empieza en la infancia; se diagnostica tarde.' }
 ];
+const FINAL = 6;   // índice del paso «Conclusión»
 
 let mutated = false, level = 0, seen = new Set();
 
-function buildLadder(){
-  $('#ladder').innerHTML = LEVELS.map((L, i) => `
-    <li><button class="lv-btn" data-lv="${i}" disabled aria-label="Nivel ${i+1}: ${L.name}">
-      <span class="ic" aria-hidden="true">${L.icon}</span>
-      <span class="t"><b>${i+1}. ${L.name}</b><small>${L.scale}</small></span></button></li>`).join('');
-  $$('.lv-btn').forEach(b => b.addEventListener('click', () => showLevel(+b.dataset.lv, true)));
+function buildChain(){
+  const steps = [...LEVELS.map(L => [L.icon, L.name]), ['🔑', 'Conclusión']];
+  $('#chain').innerHTML = steps.map(([ic, n], i) => `
+    <li><button class="step" data-lv="${i}" disabled aria-label="Paso ${i + 1}: ${n}">
+      <span class="ic" aria-hidden="true">${ic}</span><span>${n}</span></button></li>`).join('');
+  $$('.step').forEach(b => b.addEventListener('click', () => showLevel(+b.dataset.lv, true)));
+}
+
+function navHTML(i){
+  const prev = i > 0 ? `<button class="btn-ghost" data-go="${i - 1}">◀ Anterior</button>` : '<span></span>';
+  const nextName = i + 1 < FINAL ? `${LEVELS[i + 1].icon} ${LEVELS[i + 1].name}` : '🔑 Conclusión';
+  const next = i < FINAL ? `<button class="btn-primary" data-go="${i + 1}">Por tanto… ${nextName} ▶</button>`
+                         : `<button class="btn-ghost" data-go="0">↺ Volver al gen</button>`;
+  return `<div class="lv-nav">${prev}${next}</div>`;
 }
 
 function showLevel(i, focus){
   level = i; seen.add(i);
-  const L = LEVELS[i];
-  $$('.lv-btn').forEach(b => {
+  $$('.step').forEach(b => {
     const k = +b.dataset.lv;
     b.toggleAttribute('aria-current', false);
     if (k === i) b.setAttribute('aria-current', 'step');
     b.classList.toggle('seen', seen.has(k));
   });
   const v = $('#levelView');
-  v.innerHTML = `
-    <div class="lv-top"><span class="p-kicker" style="--pc:var(--alarm)">Nivel ${i+1} de 6</span><span class="scale">${L.scale}</span></div>
-    <div class="lv-top"><h3>${L.icon} ${L.name}</h3></div>
-    <div class="lv-body">
-      <figure class="lv-fig">${L.fig()}</figure>
-      <div class="lv-text">
-        <p class="what">${L.what}</p>
-        ${L.more}
-      </div>
-    </div>
-    <div class="therefore">
-      ${L.next ? `<p>⬇ ${L.next}</p><button class="btn-primary" data-next>Nivel ${i+2} ▶</button>`
-               : `<p>🔑 Un solo cambio en el ADN → una enzima que no funciona → un almacén lleno que no se puede abrir.</p><button class="btn-ghost" data-restart>↺ Nivel 1</button>`}
-    </div>`;
+  if (i === FINAL){
+    v.innerHTML = `
+      <div class="lv">
+        <div class="chart-box">
+          <h4>⏱️ ATP del músculo al correr</h4>
+          <svg id="chart" viewBox="0 0 420 172" role="img" aria-label="${CHART_DESC}"></svg>
+          <p class="note">Esquema cualitativo, no datos reales.</p>
+        </div>
+        <div class="lv-text">
+          <div class="lv-kick"><span class="p-kicker" style="--pc:var(--alarm)">Conclusión</span></div>
+          <p class="key">Un cambio en el <span>ADN</span> → una <span>enzima</span> que no funciona → un <span>almacén</span> lleno que no se puede abrir.</p>
+          <ul class="points">
+            <li><span class="pi" aria-hidden="true">🌬️</span><span><b>«Segundo aliento»:</b> si baja el ritmo, a los <b>~10 min</b> la sangre trae glucosa y grasas a las mitocondrias y el dolor disminuye.</span></li>
+          </ul>
+          <div class="tips" aria-label="Qué ayuda"><span>🚶 Ejercicio moderado y regular</span><span>🚫 Evitar esfuerzos máximos</span><span>🍬 Algo de azúcar antes</span></div>
+          <p class="note">Siempre con supervisión médica.</p>
+          <details class="experto"><summary>🔬 Para curiosos</summary>
+            <p>El aumento del riego sanguíneo trae al músculo <b>glucosa de la sangre</b> (que viene del hígado) y <b>ácidos grasos</b>, que las mitocondrias sí pueden usar. Es la prueba de que todo el sistema está conectado: si un camino falla, la célula depende de los otros.</p>
+            <p>El ejercicio aeróbico moderado y regular mejora la tolerancia al esfuerzo; se evitan los esfuerzos máximos o mantenidos.</p>
+          </details>
+          <div class="lv-nav"><button class="btn-ghost" data-go="${FINAL - 1}">◀ Anterior</button><button class="btn-primary" data-open-quiz>🎓 Hacer el quiz</button></div>
+        </div>
+      </div>`;
+    drawChart();
+  } else {
+    const L = LEVELS[i];
+    v.innerHTML = `
+      <div class="lv">
+        <figure class="lv-fig">${L.fig()}</figure>
+        <div class="lv-text">
+          <div class="lv-kick"><span class="p-kicker" style="--pc:var(--alarm)">Paso ${i + 1} de 7</span><span class="scale">${L.scale}</span></div>
+          <h3>${L.icon} ${L.title}</h3>
+          <ul class="points">${L.points.map(([ic, t]) => `<li><span class="pi" aria-hidden="true">${ic}</span><span>${t}</span></li>`).join('')}</ul>
+          <details class="experto"><summary>🔬 Para curiosos</summary>${L.more}</details>
+          ${navHTML(i)}
+        </div>
+      </div>`;
+  }
+  v.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => showLevel(+b.dataset.go, true)));
+  v.querySelector('[data-open-quiz]')?.addEventListener('click', () => { buildQuiz(); $('#dlgQuiz').showModal(); });
   v.scrollTop = 0;
-  v.querySelector('[data-next]')?.addEventListener('click', () => showLevel(i + 1, true));
-  v.querySelector('[data-restart]')?.addEventListener('click', () => showLevel(0, true));
   if (focus) v.focus({ preventScroll: true });
 }
 
 function showLocked(){
   $('#levelView').innerHTML = `
     <div class="locked">
-      <h3>🏃 Una persona empieza a correr…</h3>
-      <p>En una célula sana, el almacén se abre sin problema:</p>
-      <div class="flow"><span class="chip good">① Glucógeno</span>→<span class="chip good">miofosforilasa ✓</span>→<span class="chip good">② Glucólisis</span>→<span class="chip good">③ Mitocondria</span>→<span class="chip good">⚡ ATP</span></div>
-      <p>¿Y si falla <b>una sola enzima</b>? Pulsa <b>«Activar la mutación»</b> y recorre la escalera de zoom, del gen a la persona.</p>
-      <button class="btn-alarm" id="lockedGo" style="border:none">⚠️ Activar la mutación</button>
+      <h3>¿Y si falla una sola pieza de la central?</h3>
+      <p>Una persona con una mutación en el gen <b>PYGM</b> empieza a correr.<br>Sigue el apagón paso a paso: del gen a la persona.</p>
+      <button class="btn-alarm" id="lockedGo">⚠️ Activar la mutación</button>
     </div>`;
   $('#lockedGo').addEventListener('click', () => setMutation(true));
 }
@@ -1250,116 +1244,52 @@ function setMutation(on){
   const sw = $('#mutSwitch');
   sw.setAttribute('aria-checked', on);
   sw.querySelector('.sw-lbl').textContent = on ? 'Mutación activada' : 'Activar la mutación';
-  $$('.lv-btn').forEach(b => b.disabled = !on);
+  $$('.step').forEach(b => { b.disabled = !on; b.removeAttribute('aria-current'); b.classList.remove('seen'); });
   seen = new Set();
-  if (on){ showLevel(0, true); setTime(0); playTimeline(); }
-  else { $$('.lv-btn').forEach(b => { b.removeAttribute('aria-current'); b.classList.remove('seen'); }); showLocked(); setTime(0); }
-  drawChart();
+  if (on) showLevel(0, true); else showLocked();
 }
 $('#mutSwitch').addEventListener('click', () => setMutation(!mutated));
 
 /* ---------- Gráfica (cualitativa) ---------- */
-const CH = { x0: 44, x1: 410, y0: 150, y1: 14, T: 15 };
+const CHART_DESC = 'Gráfica cualitativa del ATP del músculo durante 15 minutos de ejercicio. En la persona sana se mantiene estable. Con McArdle cae en los primeros minutos (dolor) y se recupera hacia los 10 minutos (segundo aliento).';
+const CH = { x0: 44, x1: 396, y0: 150, y1: 14, T: 15 };
 const ss = (a, b, t) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
 const fSana = t => 0.86 - 0.05 * ss(0, 1, t) + 0.03 * ss(1, 3, t);
 const fMc   = t => 0.86 - 0.66 * ss(0.3, 3, t) + 0.42 * ss(7.5, 10.5, t);
 const X = t => CH.x0 + (CH.x1 - CH.x0) * t / CH.T;
 const Y = v => CH.y0 - (CH.y0 - CH.y1) * v;
 const pathOf = f => { let d = ''; for (let t = 0; t <= CH.T + 1e-9; t += 0.1) d += (d ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(f(t)).toFixed(1); return d; };
-let curT = 0;
 
-const CHART_DESC = 'Gráfica cualitativa del ATP disponible frente al tiempo de ejercicio, de 0 a 15 minutos. En la persona sana el ATP se mantiene estable. En la persona con McArdle cae en los primeros minutos y se recupera hacia los 10 minutos (segundo aliento).';
-function chartSVG(mutated, curT){
-  const ticks = [0, 5, 10, 15].map(t => `<line x1="${X(t)}" y1="${CH.y0}" x2="${X(t)}" y2="${CH.y0 + 4}" stroke="#a88894"/><text x="${X(t)}" y="${CH.y0 + 16}" fill="#dcc0ca" font-size="11" text-anchor="middle">${t} min</text>`).join('');
-  return `    ${mutated ? `<rect x="${X(1)}" y="${CH.y1}" width="${X(8) - X(1)}" height="${CH.y0 - CH.y1}" fill="rgba(255,77,106,.13)"/>
-    <text x="${(X(1) + X(8)) / 2}" y="${CH.y1 + 12}" fill="#ffb3c0" font-size="10.5" text-anchor="middle" font-weight="700">dolor, calambres, contracturas</text>
+function chartSVG(){
+  const ticks = [0, 5, 10, 15].map(t => `<text x="${X(t)}" y="${CH.y0 + 16}" fill="#dcc0ca" font-size="12" text-anchor="middle">${t} min</text>`).join('');
+  return `
+    <rect x="${X(1)}" y="${CH.y1}" width="${X(8) - X(1)}" height="${CH.y0 - CH.y1}" fill="rgba(255,77,106,.14)"/>
+    <text x="${(X(1) + X(8)) / 2}" y="${Y(0.45)}" fill="#ffb3c0" font-size="14" text-anchor="middle" font-weight="800">😣 dolor</text>
     <line x1="${X(10)}" y1="${CH.y1}" x2="${X(10)}" y2="${CH.y0}" stroke="#5fd68a" stroke-dasharray="4 3"/>
-    <text x="${X(10) + 4}" y="${Y(0.4)}" fill="#9df0bb" font-size="10.5" font-weight="700">segundo</text>
-    <text x="${X(10) + 4}" y="${Y(0.4) + 12}" fill="#9df0bb" font-size="10.5" font-weight="700">aliento</text>` : ''}
+    <text x="${X(10) + 5}" y="${Y(0.32)}" fill="#9df0bb" font-size="12" font-weight="800">🌬️ segundo</text>
+    <text x="${X(10) + 5}" y="${Y(0.32) + 14}" fill="#9df0bb" font-size="12" font-weight="800">aliento</text>
     <line x1="${CH.x0}" y1="${CH.y0}" x2="${CH.x1}" y2="${CH.y0}" stroke="#a88894"/>
     <line x1="${CH.x0}" y1="${CH.y0}" x2="${CH.x0}" y2="${CH.y1}" stroke="#a88894"/>
-    <text x="12" y="${(CH.y0 + CH.y1) / 2}" fill="#dcc0ca" font-size="11" text-anchor="middle" transform="rotate(-90 12 ${(CH.y0 + CH.y1) / 2})">ATP disponible</text>
-    <text x="${CH.x0 - 4}" y="${CH.y1 + 8}" fill="#a88894" font-size="9.5" text-anchor="end">alto</text>
-    <text x="${CH.x0 - 4}" y="${CH.y0}" fill="#a88894" font-size="9.5" text-anchor="end">bajo</text>
+    <text x="14" y="${(CH.y0 + CH.y1) / 2}" fill="#dcc0ca" font-size="12" text-anchor="middle" transform="rotate(-90 14 ${(CH.y0 + CH.y1) / 2})">ATP ⚡</text>
     ${ticks}
     <path d="${pathOf(fSana)}" fill="none" stroke="#5fd68a" stroke-width="3" stroke-dasharray="7 4"/>
-    ${mutated ? `<path id="mcPath" d="${pathOf(fMc)}" fill="none" stroke="#ff4d6a" stroke-width="3.5"/>` : ''}
-    <line id="cursor" x1="${X(curT)}" y1="${CH.y1}" x2="${X(curT)}" y2="${CH.y0}" stroke="#fff" stroke-width="1.5"/>
-    <circle id="dotS" cx="${X(curT)}" cy="${Y(fSana(curT))}" r="5" fill="#5fd68a"/>
-    ${mutated ? `<circle id="dotM" cx="${X(curT)}" cy="${Y(fMc(curT))}" r="6" fill="#ff4d6a" stroke="#fff" stroke-width="1.5"/>` : ''}
-    <g font-size="10.5" font-weight="700"><rect x="${CH.x1 - 150}" y="${CH.y0 - 30}" width="12" height="3" fill="#5fd68a"/><text x="${CH.x1 - 134}" y="${CH.y0 - 26}" fill="#9df0bb">Persona sana</text>
-    ${mutated ? `<rect x="${CH.x1 - 150}" y="${CH.y0 - 16}" width="12" height="3" fill="#ff4d6a"/><text x="${CH.x1 - 134}" y="${CH.y0 - 12}" fill="#ffb3c0">Con McArdle</text>` : ''}</g>`;
+    <path class="mc" d="${pathOf(fMc)}" fill="none" stroke="#ff4d6a" stroke-width="4"/>
+    <g font-size="12" font-weight="800"><rect x="${X(8.6)}" y="${CH.y1 + 6}" width="14" height="3" fill="#5fd68a"/><text x="${X(8.6) + 18}" y="${CH.y1 + 11}" fill="#9df0bb">Sana</text>
+    <rect x="${X(10.9)}" y="${CH.y1 + 6}" width="14" height="3" fill="#ff4d6a"/><text x="${X(10.9) + 18}" y="${CH.y1 + 11}" fill="#ffb3c0">Con McArdle</text></g>`;
 }
 function drawChart(){
-  const svg = $('#chart');
-  svg.innerHTML = `<desc id="chart-desc">${CHART_DESC}</desc>` + chartSVG(mutated, curT);
-  if (mutated && !reduced){
-    const p = $('#mcPath'), L = p.getTotalLength();
+  const svg = $('#chart'); if (!svg) return;
+  svg.innerHTML = chartSVG();
+  if (!reduced){
+    const p = svg.querySelector('.mc'), L = p.getTotalLength();
     p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
     p.getBoundingClientRect();
-    p.style.transition = 'stroke-dashoffset 1.6s ease-out'; p.style.strokeDashoffset = 0;
+    p.style.transition = 'stroke-dashoffset 2.2s ease-out'; p.style.strokeDashoffset = 0;
   }
 }
 
-const READ = [
-  [1,  'Empieza a correr. El ATP guardado solo dura unos segundos: hay que fabricarlo.', 'Empieza a correr. El ATP guardado solo dura unos segundos: hay que fabricarlo.'],
-  [4,  'El glucógeno no se puede romper: la glucólisis se queda sin combustible y el ATP cae. Fatiga precoz y dolor.', 'Sana: la miofosforilasa rompe el glucógeno y el ATP se mantiene.'],
-  [8,  'Calambres y contracturas. Si se fuerza: rabdomiólisis → mioglobina en sangre → orina oscura. Mejor bajar el ritmo o descansar un poco.', 'Sana: glucógeno y grasas mantienen el ATP.'],
-  [11, '«Segundo aliento» (~10 min): la sangre trae glucosa (del hígado) y ácidos grasos, que las mitocondrias sí pueden usar.', 'Sana: el ejercicio sigue sin problema.'],
-  [99, 'Puede seguir con ejercicio moderado y mucho menos dolor: si un camino falla, la célula depende de los otros.', 'Sana: el ejercicio sigue sin problema.']
-];
-function setTime(t){
-  curT = +t;
-  $('#tSlider').value = t;
-  $('#tOut').textContent = (+t).toFixed(t % 1 ? 1 : 0).replace('.', ',') + ' min';
-  const c = $('#cursor');
-  if (c){
-    c.setAttribute('x1', X(t)); c.setAttribute('x2', X(t));
-    $('#dotS').setAttribute('cx', X(t)); $('#dotS').setAttribute('cy', Y(fSana(t)));
-    const dm = $('#dotM'); if (dm){ dm.setAttribute('cx', X(t)); dm.setAttribute('cy', Y(fMc(t))); }
-  }
-  const r = READ.find(r => t < r[0]);
-  $('#readout').innerHTML = mutated ? `<b>Min ${(+t).toFixed(0)} · Con McArdle:</b> ${r[1]}` : `<b>Min ${(+t).toFixed(0)}:</b> ${r[2]} <i>Activa la mutación para comparar.</i>`;
-  renderCompare(t);
-}
-$('#tSlider').addEventListener('input', e => { stopPlay(); setTime(e.target.value); });
-
-let playId = null;
-function playTimeline(){
-  stopPlay();
-  if (reduced){ setTime(15); return; }
-  let t = curT >= 15 ? 0 : curT, last = performance.now();
-  $('#btnPlay').textContent = '⏸'; $('#btnPlay').setAttribute('aria-label', 'Pausar la línea de tiempo');
-  const step = now => {
-    t = Math.min(15, t + (now - last) / 1000 * 1.4); last = now;   // ~11 s para 15 min
-    setTime(Math.round(t * 4) / 4);
-    if (t < 15) playId = requestAnimationFrame(step); else stopPlay();
-  };
-  playId = requestAnimationFrame(step);
-}
-function stopPlay(){
-  if (playId) cancelAnimationFrame(playId); playId = null;
-  $('#btnPlay').textContent = '▶'; $('#btnPlay').setAttribute('aria-label', 'Reproducir la línea de tiempo');
-}
-$('#btnPlay').addEventListener('click', () => playId ? stopPlay() : playTimeline());
-
-/* ---------- Comparativa sana / McArdle ---------- */
-function renderCompare(t){
-  const used = Math.round(100 - 45 * ss(0, 15, t));        // glucógeno que queda en la célula sana (ilustrativo)
-  $('#compare').innerHTML = `
-    <span></span><span class="hd ok">✅ Sana</span><span class="hd bad">⛔ McArdle</span>
-    <span class="rl">Miofosforilasa</span><span class="c">funciona</span><span class="c">no funciona</span>
-    <span class="rl">Glucógeno<br>(min ${(+t).toFixed(0)})</span>
-      <span class="glyw"><span class="gly" title="Glucógeno restante: se usa"><i style="width:${used}%"></i></span><small>se usa ↓</small></span>
-      <span class="glyw"><span class="gly full" title="Glucógeno: se acumula"><i style="width:100%"></i></span><small>se acumula 🔒</small></span>
-    <span class="rl">Glucólisis → ATP</span><span class="c">a pleno ritmo ⚡</span><span class="c">sin combustible 🪫</span>
-    <span class="rl">Lactato en sprint</span><span class="c">sí se produce</span><span class="c">no se produce</span>`;
-}
-
-buildLadder();
+buildChain();
 showLocked();
-drawChart();
-setTime(0);
 
 /* =========================================================
    QUIZ DE SALIDA
@@ -1499,12 +1429,12 @@ function buildPrint(){
 $('#btnPrint').addEventListener('click', () => { buildPrint(); window.print(); });
 window.addEventListener('beforeprint', buildPrint);
 
-/* Teclado: flechas en la escalera de niveles */
-$('#ladder').addEventListener('keydown', e => {
-  if (!mutated || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+/* Teclado: flechas ← → en la cadena de pasos */
+$('#chain').addEventListener('keydown', e => {
+  if (!mutated || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
   e.preventDefault();
-  const i = Math.max(0, Math.min(5, level + (e.key === 'ArrowDown' ? 1 : -1)));
-  showLevel(i, false); $(`.lv-btn[data-lv="${i}"]`).focus();
+  const i = Math.max(0, Math.min(FINAL, level + (e.key === 'ArrowRight' ? 1 : -1)));
+  showLevel(i, false); $(`.step[data-lv="${i}"]`).focus();
 });
 
 
